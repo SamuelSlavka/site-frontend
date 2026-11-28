@@ -1,16 +1,22 @@
-import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MeasurementActions } from '@app/core/store/actions/measurement.actions';
 import { ParsedMeasurements } from '@app/core/store/models/measurement.model';
 import { MeasurementState } from '@app/core/store/state/measurements.state';
 import { Store } from '@ngxs/store';
 import { EChartsOption } from 'echarts';
 import { Subscription } from 'rxjs';
+import { NavComponent } from '../../shared/components/nav/nav.component';
+import { NgxEchartsDirective } from 'ngx-echarts';
+import { BasePageComponent } from '../../shared/components/base-page/base-page.component';
+import { AsyncPipe } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
+import { HlmButton } from '@spartan-ng/helm/button';
 @Component({
     selector: 'app-smart-home-page',
     templateUrl: './smart-home-page.component.html',
-    styleUrls: ['./smart-home-page.component.css'],
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NavComponent, NgxEchartsDirective, BasePageComponent, AsyncPipe, TranslateModule, HlmButton]
 })
 export class SmartHomePageComponent implements OnInit, OnDestroy {
   private readonly store = inject(Store);

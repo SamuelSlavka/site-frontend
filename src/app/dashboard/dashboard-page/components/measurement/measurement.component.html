@@ -1,22 +1,12 @@
 @if (latest$ | async; as latest) {
-  <div>
-    <span class="text-muted p-0">{{ 'label.measurement.title' | translate }}</span>
-    <div class="row m-0 p-0 sub-header">
-      <span class="text-muted p-0">{{ 'label.measurement.temperature' | translate }}</span>
-    </div>
-    <div class="row m-0 p-0">
-      <span class="h3 m-0 p-0">{{ latest?.temperature }} °C</span>
-    </div>
-    <div class="row m-0 p-0 mt-2 sub-header">
-      <span class="text-muted p-0">{{ 'label.measurement.humidity' | translate }}</span>
-    </div>
-    <div class="row m-0 p-0">
-      <span class="h3 m-0 p-0">{{ latest?.humidity }} %</span>
-    </div>
-    <div class="row m-0 p-0 mt-1">
-      <span class="text-muted p-0 measured-at">
-        {{ 'label.measurement.measuredAt' | translate }} {{ latest?.measuredAt | customDate }}
-      </span>
-    </div>
+  <div class="flex flex-col">
+    <span class="text-muted-foreground">{{ 'label.measurement.title' | translate }}</span>
+    <span class="text-xs text-muted-foreground">{{ 'label.measurement.temperature' | translate }}</span>
+    <span class="text-3xl font-medium">{{ latest?.temperature }} °C</span>
+    <span class="mt-2 text-xs text-muted-foreground">{{ 'label.measurement.humidity' | translate }}</span>
+    <span class="text-3xl font-medium">{{ latest?.humidity }} %</span>
+    <span class="mt-1 text-[0.6rem] text-muted-foreground">
+      {{ 'label.measurement.measuredAt' | translate }} {{ latest?.measuredAt | customDate }}
+    </span>
   </div>
 }

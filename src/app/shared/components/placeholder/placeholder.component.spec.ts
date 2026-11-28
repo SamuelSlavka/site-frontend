@@ -1,4 +1,3 @@
-import { SharedModule } from 'src/app/shared/shared.module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PlaceholderComponent } from './placeholder.component';
@@ -9,7 +8,7 @@ describe('PlaceholderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SharedModule]
+      imports: [PlaceholderComponent]
     })
     .compileComponents();
   });

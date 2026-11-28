@@ -5,9 +5,8 @@ import { AppComponent } from './app.component';
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterOutlet],
-      declarations: [AppComponent],
-    }).compileComponents();
+    imports: [RouterOutlet, AppComponent],
+}).compileComponents();
   });
 
   it('should create the app', () => {

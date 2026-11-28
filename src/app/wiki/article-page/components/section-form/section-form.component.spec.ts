@@ -1,4 +1,7 @@
-import { WikiModule } from 'src/app/wiki/wiki.module';
+import { provideStates } from '@ngxs/store';
+import { provideMarkdown } from 'ngx-markdown';
+import { ArticleState } from 'src/app/wiki/store/state/article.state';
+import { SectionState } from 'src/app/wiki/store/state/section.state';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SectionFormComponent } from './section-form.component';
@@ -9,7 +12,8 @@ describe('SectionFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [WikiModule]
+      imports: [SectionFormComponent],
+      providers: [provideStates([ArticleState, SectionState]), provideMarkdown()],
     })
     .compileComponents();
   });

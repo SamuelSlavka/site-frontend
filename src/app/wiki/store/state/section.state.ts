@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { SectionService } from '@app/wiki/services/section.service';
 import { SectionDto } from '@app/wiki/store/models/section.model';
 import { Action, Selector, State, StateContext } from '@ngxs/store';
-import { ToastrService } from 'ngx-toastr';
+import { NotificationService } from '@app/core/services/notification.service';
 import { catchError, of, tap } from 'rxjs';
 
 import { SectionActions } from '../actions/section.actions';
@@ -19,7 +19,7 @@ export interface SectionStateModel {
 })
 @Injectable()
 export class SectionState {
-  private toastr = inject(ToastrService);
+  private notify = inject(NotificationService);
   private sectionService = inject(SectionService);
 
   @Action(SectionActions.GetOne)
@@ -39,7 +39,7 @@ export class SectionState {
       }),
       catchError((error) => {
         ctx.patchState({ loading: false });
-        this.toastr.error('Fetch failed');
+        this.notify.error('Fetch failed');
         return of(error);
       }),
     );
@@ -85,10 +85,10 @@ export class SectionState {
             },
           },
         });
-        this.toastr.success('Section created');
+        this.notify.success('Section created');
       }),
       catchError((error) => {
-        this.toastr.error('Section creation failed');
+        this.notify.error('Section creation failed');
         return error;
       }),
     );
@@ -117,10 +117,10 @@ export class SectionState {
           },
         });
 
-        this.toastr.success('Section edited');
+        this.notify.success('Section edited');
       }),
       catchError((error) => {
-        this.toastr.error('Section edit failed');
+        this.notify.error('Section edit failed');
         return error;
       }),
     );
@@ -153,10 +153,10 @@ export class SectionState {
           },
         });
 
-        this.toastr.success('Section deleted');
+        this.notify.success('Section deleted');
       }),
       catchError((error) => {
-        this.toastr.error('Section delete failed');
+        this.notify.error('Section delete failed');
         return error;
       }),
     );

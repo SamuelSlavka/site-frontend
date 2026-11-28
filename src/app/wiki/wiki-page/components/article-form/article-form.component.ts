@@ -1,63 +1,76 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, inject } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CreateArticle, EditArticle } from '@app/wiki/store/models/article.model';
-import { BsModalRef, ModalOptions } from 'ngx-bootstrap/modal';
-import { Subject, Subscription } from 'rxjs';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCircleHelp } from '@ng-icons/lucide';
+import { TranslateModule } from '@ngx-translate/core';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCheckbox } from '@spartan-ng/helm/checkbox';
+import { HlmDialogImports } from '@spartan-ng/helm/dialog';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmTooltip } from '@spartan-ng/helm/tooltip';
+
+import { injectModal } from '@app/shared/services/modal.service';
+
+export interface ArticleFormContext {
+  isEdit: boolean;
+  initData: EditArticle;
+}
 
 @Component({
-    selector: 'app-article-form',
-    templateUrl: './article-form.component.html',
-    styleUrls: ['./article-form.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'app-article-form',
+  templateUrl: './article-form.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    ReactiveFormsModule,
+    TranslateModule,
+    NgIcon,
+    HlmButton,
+    HlmCheckbox,
+    HlmDialogImports,
+    HlmInput,
+    HlmLabel,
+    HlmTooltip,
+  ],
+  providers: [provideIcons({ lucideCircleHelp })],
 })
-export class ArticleFormComponent implements OnInit, OnDestroy {
-  options = inject(ModalOptions);
-  private bsModalRef = inject(BsModalRef);
+export class ArticleFormComponent implements OnInit {
+  private modal = injectModal<ArticleFormContext, CreateArticle>();
   private fb = inject(FormBuilder);
+  private destroyRef = inject(DestroyRef);
 
-  isEdit = false;
-  initData!: EditArticle;
+  isEdit = this.modal.context.isEdit ?? false;
+  initData = this.modal.context.initData;
 
-  form!: FormGroup;
-
-  subscription: Subscription = new Subscription();
-  public onClose = new Subject<CreateArticle>();
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
-  }
+  form = this.fb.nonNullable.group({
+    title: [this.initData?.title ?? '', Validators.required],
+    isPrivate: this.initData?.isPrivate ?? false,
+    isPubliclyEditable: this.initData?.isPubliclyEditable ?? false,
+  });
 
   ngOnInit() {
-    this.form = this.fb.group({
-      title: [this.initData?.title, Validators.required],
-      isPrivate: this.initData?.isPrivate ?? false,
-      isPubliclyEditable: this.initData?.isPubliclyEditable ?? false,
+    this.form.controls.isPrivate.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((change) => {
+      if (change) {
+        this.form.patchValue({ isPubliclyEditable: false });
+      }
     });
 
-    this.subscription.add(
-      this.form.get('isPrivate')?.valueChanges.subscribe((change) => {
-        if (change) {
-          this.form.patchValue({ isPubliclyEditable: false });
-        }
-      }),
-    );
-
-    this.subscription.add(
-      this.form.get('isPubliclyEditable')?.valueChanges.subscribe((change) => {
+    this.form.controls.isPubliclyEditable.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((change) => {
         if (change) {
           this.form.patchValue({ isPrivate: false });
         }
-      }),
-    );
+      });
   }
 
   save() {
-    this.onClose.next(this.form.value);
-    this.bsModalRef.hide();
+    this.modal.close(this.form.getRawValue());
   }
 
   cancel() {
-    this.bsModalRef.hide();
+    this.modal.close();
   }
 }
