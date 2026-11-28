@@ -29,7 +29,7 @@ const CONDITION_ICONS: Record<string, string> = {
   Snow: 'lucideCloudSnow',
 };
 
-/** OpenWeather "main" condition group -> page mood / icon animation (see tailwind.css). */
+/** OpenWeather "main" condition group -> page mood (see tailwind.css). */
 const CONDITION_MOODS: Record<string, string> = {
   Clear: 'clear',
   Clouds: 'clouds',
@@ -75,7 +75,7 @@ export class WeatherComponent implements OnInit {
     return CONDITION_ICONS[condition] ?? 'lucideCloudFog';
   }
 
-  /** Animation class for the condition glyph. */
+  /** Mood bucket for an OpenWeather condition group. */
   mood(condition: string): string {
     return CONDITION_MOODS[condition] ?? 'fog';
   }

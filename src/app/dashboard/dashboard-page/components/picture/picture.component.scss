@@ -6,5 +6,7 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Tailwind's scale-* utilities set `scale`, not `transform`. */
+  transition: scale 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: scale;
 }
