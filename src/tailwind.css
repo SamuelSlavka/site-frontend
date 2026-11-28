@@ -98,19 +98,6 @@
   initial-value: rgb(161 166 245 / 7%);
 }
 
-/* Cursor position inside a tile, written by AppComponent's pointer listener. */
-@property --x {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: -999px;
-}
-
-@property --y {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: -999px;
-}
-
 /* Surface for cards and tiles. */
 @utility tile {
   position: relative;
@@ -120,7 +107,7 @@
   color: var(--card-foreground);
 }
 
-/* Per-tile accent: tinted top edge, colored eyebrow, spotlight color. Pick the color with accent-* below. */
+/* Per-tile accent: tinted top edge, colored eyebrow. Pick the color with accent-* below. */
 @utility tile-accent {
   --tile-accent: var(--primary);
 
@@ -294,51 +281,6 @@
   .stagger-item {
     animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(var(--i, 0) * 0.07s);
-  }
-}
-
-/* Cursor spotlight: a soft fill plus a brighter rim that follow the pointer (see AppComponent). */
-@media (hover: hover) and (pointer: fine) {
-  .tile::before,
-  .tile::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .tile::before {
-    background: radial-gradient(
-      22rem circle at var(--x) var(--y),
-      color-mix(in oklab, var(--tile-accent, var(--primary)) 13%, transparent),
-      transparent 50%
-    );
-  }
-
-  .tile::after {
-    padding: 1px;
-    background: radial-gradient(
-      14rem circle at var(--x) var(--y),
-      color-mix(in oklab, var(--tile-accent, var(--primary)) 95%, transparent),
-      transparent 60%
-    );
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-  }
-
-  .tile:hover::before,
-  .tile:hover::after {
-    opacity: 1;
-  }
-
-  /* Opt out, e.g. for reading surfaces in the wiki. */
-  .tile.no-spotlight::before,
-  .tile.no-spotlight::after {
-    content: none;
   }
 }
 
