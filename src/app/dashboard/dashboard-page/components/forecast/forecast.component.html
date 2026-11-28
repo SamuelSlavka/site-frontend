@@ -1,6 +1,6 @@
 @if ({ forecast: (forecast$ | async) }; as context) {
-  <div>
-    <span class="mb-2 text-muted-foreground">{{ 'label.scheduled.forecastTitle' | translate }}</span>
-    <div echarts [options]="options" [merge]="updateOptions" class="max-h-[180px]"></div>
+  <div class="flex h-full flex-col">
+    <span class="eyebrow">{{ 'label.scheduled.forecastTitle' | translate }}</span>
+    <div echarts [options]="options" [merge]="updateOptions" class="mt-2 h-[200px] w-full"></div>
   </div>
 }

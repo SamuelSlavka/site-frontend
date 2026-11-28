@@ -8,6 +8,16 @@ import { Store } from '@ngxs/store';
 import { NgxEchartsDirective } from 'ngx-echarts';
 import { TranslateModule } from '@ngx-translate/core';
 import { AsyncPipe } from '@angular/common';
+import {
+  CHART_COLORS,
+  areaLine,
+  chartBase,
+  chartLegend,
+  chartTooltip,
+  dashedLine,
+  timeXAxis,
+  valueYAxis,
+} from '@app/shared/charts/chart-theme';
 
 @Component({
     selector: 'app-forecast',
@@ -35,59 +45,27 @@ export class ForecastComponent implements OnInit, OnDestroy {
     );
 
     this.options = {
-      xAxis: {
-        type: 'time',
-      },
-      grid: {
-        top: 30,
-        bottom: 30,
-        right: 30,
-        left: 30,
-      },
+      ...chartBase,
+      legend: { ...chartLegend, data: ['Temperature', 'Precipitation'] },
+      xAxis: timeXAxis,
+      grid: { top: 32, bottom: 24, right: 40, left: 32 },
       tooltip: {
-        trigger: 'axis',
-        backgroundColor: '#212529',
-        textStyle: {
-          color: '#ccccf0',
-        },
+        ...chartTooltip,
         formatter: (params) => {
           const [temperature, humidity] = params as DefaultLabelFormatterCallbackParams[];
           const value = (p: DefaultLabelFormatterCallbackParams) => (p.data as [unknown, number])[1];
-          return `${value(temperature)} °C </br> ${value(humidity)} %`;
+          return `${value(temperature)} °C </br> ${Math.round(value(humidity) * 100)} %`;
         },
       },
       yAxis: [
-        {
-          type: 'value',
-          name: 'Temp (°C)',
-          splitLine: {
-            show: false,
-          },
-        },
-        {
-          type: 'value',
-          name: 'Pop (%)',
-          splitLine: {
-            show: false,
-          },
-        },
+        valueYAxis('{value}°', true),
+        // OpenWeather 'pop' is a 0..1 probability.
+        valueYAxis((v) => `${Math.round(v * 100)}%`, false, { min: 0, max: 1 }),
       ],
       series: [
-        {
-          name: '',
-          type: 'line',
-          yAxisIndex: 0,
-          color: '#ccccf0',
-        },
-        {
-          name: '',
-          type: 'line',
-          yAxisIndex: 1,
-          color: '#a1a6f5',
-        },
+        areaLine(CHART_COLORS.primary, 0, 'Temperature'),
+        dashedLine(CHART_COLORS.secondary, 1, 'Precipitation'),
       ],
-      animationEasing: 'elasticOut',
-      animationDelayUpdate: (idx) => idx * 5,
     };
   }
 
@@ -98,20 +76,8 @@ export class ForecastComponent implements OnInit, OnDestroy {
   private refreshOptions(forecast: ParsedMeasurements) {
     this.updateOptions = {
       series: [
-        {
-          smooth: true,
-          sampling: 'average',
-          name: '',
-          type: 'line',
-          data: forecast.temperature,
-        },
-        {
-          smooth: true,
-          sampling: 'average',
-          name: '',
-          type: 'line',
-          data: forecast.pop,
-        },
+        { sampling: 'average', name: 'Temperature', type: 'line', data: forecast.temperature },
+        { sampling: 'average', name: 'Precipitation', type: 'line', data: forecast.pop },
       ],
     };
   }

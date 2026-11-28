@@ -1,6 +1,10 @@
 :host {
-  height: 15rem;
-  border-radius: 1rem;
+  display: block;
+  height: 100%;
+  min-height: 14rem;
+  background-color: var(--muted);
   background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }

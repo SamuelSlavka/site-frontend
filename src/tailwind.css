@@ -27,52 +27,85 @@
   --color-warning-foreground: var(--warning-foreground);
 }
 
-/* The site is dark-only: <html class="dark">. Values come from the old styles/_variables.scss. */
+/* The site is dark-only: <html class="dark">. Neutral zinc base with a single lavender accent. */
 :root {
   color-scheme: dark;
 
-  --radius: 1rem;
+  --radius: 0.75rem;
 
-  --background: #1c1b22;
-  --foreground: #dee2e6;
-  --card: #271b2c;
-  --card-foreground: #dee2e6;
-  --popover: #271b2c;
-  --popover-foreground: #dee2e6;
-  --primary: #ccccf0;
-  --primary-foreground: #1c1b22;
-  --secondary: #a1a6f5;
-  --secondary-foreground: #1c1b22;
-  --muted: #2b2a33;
-  --muted-foreground: rgb(222 226 230 / 75%);
-  --accent: #34323e;
-  --accent-foreground: #f1faee;
-  --destructive: #e63946;
-  --border: #495057;
-  --input: #495057;
+  --background: #0e0e11;
+  --foreground: #ececf1;
+  --card: #16161a;
+  --card-foreground: #ececf1;
+  --popover: #1b1b20;
+  --popover-foreground: #ececf1;
+  --primary: #a1a6f5;
+  --primary-foreground: #0e0e11;
+  --secondary: #24242b;
+  --secondary-foreground: #ececf1;
+  --muted: #1e1e24;
+  --muted-foreground: #8e8e9c;
+  --accent: #212128;
+  --accent-foreground: #ececf1;
+  --destructive: #f0616d;
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 12%);
   --ring: #a1a6f5;
 
-  --success: #6b9080;
-  --success-foreground: #f1faee;
-  --info: #70a9a1;
-  --info-foreground: #1c1b22;
-  --warning: #ffb703;
-  --warning-foreground: #1c1b22;
+  --success: #5fb49c;
+  --success-foreground: #0e0e11;
+  --info: #6cc4d9;
+  --info-foreground: #0e0e11;
+  --warning: #f5b94a;
+  --warning-foreground: #0e0e11;
 
-  --chart-1: #ccccf0;
-  --chart-2: #6b9080;
-  --chart-3: #70a9a1;
-  --chart-4: #ffb703;
-  --chart-5: #e63946;
+  --chart-1: #a1a6f5;
+  --chart-2: #6cc4d9;
+  --chart-3: #5fb49c;
+  --chart-4: #f5b94a;
+  --chart-5: #f0616d;
 
-  --sidebar: #271b2c;
-  --sidebar-foreground: #dee2e6;
-  --sidebar-primary: #ccccf0;
-  --sidebar-primary-foreground: #1c1b22;
-  --sidebar-accent: #34323e;
-  --sidebar-accent-foreground: #f1faee;
-  --sidebar-border: #495057;
+  --sidebar: #16161a;
+  --sidebar-foreground: #ececf1;
+  --sidebar-primary: #a1a6f5;
+  --sidebar-primary-foreground: #0e0e11;
+  --sidebar-accent: #212128;
+  --sidebar-accent-foreground: #ececf1;
+  --sidebar-border: rgb(255 255 255 / 8%);
   --sidebar-ring: #a1a6f5;
+}
+
+@theme {
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Surface for cards and tiles. */
+@utility tile {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--card-foreground);
+}
+
+/* Small uppercase label above a stat or a tile. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 
 @layer base {
@@ -86,7 +119,25 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans antialiased;
+
+    font-feature-settings: "cv11", "ss01";
+    background-image: radial-gradient(60rem 30rem at 50% -10rem, rgb(161 166 245 / 7%), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background-color: rgb(161 166 245 / 30%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 12%) transparent;
   }
 }
 
@@ -97,5 +148,38 @@
   --tw-prose-invert-links: var(--primary);
   --tw-prose-invert-bold: var(--foreground);
   --tw-prose-invert-hr: var(--border);
-  --tw-prose-invert-quote-borders: var(--border);
+  --tw-prose-invert-quote-borders: var(--primary);
+  --tw-prose-invert-quotes: var(--muted-foreground);
+  --tw-prose-invert-code: var(--foreground);
+  --tw-prose-invert-pre-bg: var(--muted);
+  --tw-prose-invert-pre-code: var(--foreground);
+  --tw-prose-invert-bullets: var(--muted-foreground);
+  --tw-prose-invert-counters: var(--muted-foreground);
+  --tw-prose-invert-captions: var(--muted-foreground);
+  --tw-prose-invert-th-borders: var(--border);
+  --tw-prose-invert-td-borders: var(--border);
+}
+
+/* Inline code pills; code blocks keep the plain pre styling. */
+.prose :where(code):not(:where(pre *)) {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  background-color: var(--muted);
+  font-weight: 400;
+}
+
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+
+.prose :where(pre) {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+
+/* Tone the okaidia code theme down to match the palette. */
+.prose pre[class*="language-"] {
+  background: #121216;
+  text-shadow: none;
 }

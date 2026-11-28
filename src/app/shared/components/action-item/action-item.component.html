@@ -1,9 +1,9 @@
 <button
   type="button"
-  class="quick-action mb-2 inline-flex cursor-pointer items-center gap-1 rounded-lg pr-2 text-muted-foreground"
-  [class.p-2]="size === 'bg'"
+  class="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent"
+  [class]="(icon === 'trash-can' ? 'hover:text-destructive' : 'hover:text-foreground') + (size === 'bg' ? ' py-1.5' : ' py-1')"
   (click)="trigger($event)"
 >
-  <ng-icon [name]="iconName" size="1rem" />
+  <ng-icon [name]="iconName" size="0.875rem" />
   {{ text }}
 </button>

@@ -48,7 +48,9 @@
       "createDevice": "create a new device",
       "deviceName": "device name"
     },
-    "login": { "needToLog": "You need to login for this action" },
+    "login": {
+      "needToLog": "You need to login for this action"
+    },
     "denied": {
       "cantAccess": "cant let you there :///"
     },
@@ -68,16 +70,17 @@
       "notFound": "no articles found..."
     },
     "measurement": {
-      "title": "Prague flat now:",
-      "measuredAt": "measured at:",
-      "temperature": "temperature:",
-      "humidity": "humidity:",
-      "feelsLike": "feels like:"
+      "title": "Prague flat",
+      "measuredAt": "Measured",
+      "temperature": "Temperature",
+      "humidity": "Humidity",
+      "feelsLike": "Feels like",
+      "precipitation": "Precipitation"
     },
     "scheduled": {
-      "weatherTitle": "Prague weather now:",
-      "conditions": "conditions:",
-      "forecastTitle": "Forecast Prague:"
+      "weatherTitle": "Prague weather",
+      "conditions": "Conditions",
+      "forecastTitle": "Forecast · Prague"
     }
   }
 }

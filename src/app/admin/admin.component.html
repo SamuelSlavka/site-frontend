@@ -3,9 +3,9 @@
 </ng-template>
 
 <ng-template #contentTemplate>
-  <div class="my-4 border-t py-4">
-    <form [formGroup]="form" (ngSubmit)="createDevice()">
-      <div class="text-xl font-medium">{{ 'label.admin.createDevice' | translate }}</div>
+  <div class="flex flex-col gap-4 p-1">
+    <form class="tile p-5" [formGroup]="form" (ngSubmit)="createDevice()">
+      <h2 class="text-lg font-semibold tracking-tight first-letter:uppercase">{{ 'label.admin.createDevice' | translate }}</h2>
       <div class="mt-4 flex flex-col gap-2">
         <label hlmLabel for="device-name">{{ 'label.admin.deviceName' | translate }}</label>
         <input hlmInput id="device-name" class="w-full" formControlName="name" />
@@ -14,22 +14,30 @@
         <hlm-checkbox inputId="is-main" formControlName="isMain" />
         <label hlmLabel for="is-main" class="cursor-pointer">{{ 'toggle.isMain' | translate }}</label>
       </div>
-      <button hlmBtn type="submit" class="mt-4" [disabled]="!form.valid">
+      <button hlmBtn type="submit" class="mt-5" [disabled]="!form.valid">
         {{ 'button.create' | translate }}
       </button>
     </form>
-  </div>
-  <div class="my-4 border-y py-4">
-    @for (device of this.devices$ | async; track device) {
-      <div
-        class="mb-2 flex items-center gap-2 rounded-lg p-1"
-        [class]="device.isMain ? 'bg-primary text-primary-foreground' : ''"
-      >
-        <div class="w-1/6 break-words px-2">{{ device.name }}</div>
-        <div class="flex-1 break-all px-2">{{ device.id }}</div>
-        <div class="px-2">{{ device.isMain }}</div>
-        <button hlmBtn variant="destructive" size="sm" type="button" (click)="deleteDevice(device.id)">delete</button>
-      </div>
+
+    @if (this.devices$ | async; as devices) {
+      @if (devices.length) {
+        <ul class="tile divide-y divide-border overflow-hidden">
+          @for (device of devices; track device) {
+            <li class="flex items-center gap-3 px-4 py-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 font-medium">
+                  <span class="break-words">{{ device.name }}</span>
+                  @if (device.isMain) {
+                    <span class="rounded-full bg-primary/15 px-2 py-0.5 text-[0.7rem] font-medium text-primary">main</span>
+                  }
+                </div>
+                <div class="mt-0.5 font-mono text-xs break-all text-muted-foreground">{{ device.id }}</div>
+              </div>
+              <button hlmBtn variant="destructive" size="sm" type="button" (click)="deleteDevice(device.id)">delete</button>
+            </li>
+          }
+        </ul>
+      }
     }
   </div>
 </ng-template>

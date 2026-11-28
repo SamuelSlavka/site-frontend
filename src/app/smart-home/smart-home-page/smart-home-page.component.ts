@@ -11,12 +11,22 @@ import { BasePageComponent } from '../../shared/components/base-page/base-page.c
 import { AsyncPipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 
-import { HlmButton } from '@spartan-ng/helm/button';
+import {
+  CHART_COLORS,
+  areaLine,
+  chartBase,
+  chartLegend,
+  chartTooltip,
+  dashedLine,
+  timeXAxis,
+  valueYAxis,
+} from '@app/shared/charts/chart-theme';
+
 @Component({
     selector: 'app-smart-home-page',
     templateUrl: './smart-home-page.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NavComponent, NgxEchartsDirective, BasePageComponent, AsyncPipe, TranslateModule, HlmButton]
+    imports: [NavComponent, NgxEchartsDirective, BasePageComponent, AsyncPipe, TranslateModule]
 })
 export class SmartHomePageComponent implements OnInit, OnDestroy {
   private readonly store = inject(Store);
@@ -31,7 +41,19 @@ export class SmartHomePageComponent implements OnInit, OnDestroy {
   measurements$ = this.store.select(MeasurementState.allMeasurements);
   devices$ = this.store.select(MeasurementState.allDevices);
 
+  readonly ranges = [
+    { label: 'Today', offset: 1 },
+    { label: 'Week', offset: 7 },
+    { label: 'All', offset: 0 },
+  ];
+  private selectedRange: Record<string, number> = {};
+
+  activeRange(deviceId: string): number {
+    return this.selectedRange[deviceId] ?? 1;
+  }
+
   setOffset(deviceId: string, offset = 0) {
+    this.selectedRange[deviceId] = offset;
     this.store.dispatch(new MeasurementActions.GetAll(offset, deviceId));
   }
 
@@ -60,50 +82,16 @@ export class SmartHomePageComponent implements OnInit, OnDestroy {
     );
 
     this.options = {
-      legend: {
-        data: ['Temperature', 'Humidity'],
-        textStyle: {
-          color: '#8ecae6',
-        },
-      },
-      xAxis: {
-        type: 'time',
-      },
-      grid: {
-        right: 40,
-        left: 40,
-      },
-      tooltip: { trigger: 'axis' },
-      yAxis: [
-        {
-          type: 'value',
-          name: 'Temp (°C)',
-          splitLine: {
-            show: false,
-          },
-        },
-        {
-          type: 'value',
-          name: 'Hum (%)',
-          splitLine: {
-            show: false,
-          },
-        },
-      ],
+      ...chartBase,
+      legend: { ...chartLegend, data: ['Temperature', 'Humidity'] },
+      xAxis: timeXAxis,
+      grid: { top: 36, bottom: 28, right: 40, left: 36 },
+      tooltip: chartTooltip,
+      yAxis: [valueYAxis('{value}°', true), valueYAxis('{value}%', false)],
       series: [
-        {
-          name: 'Temperature',
-          type: 'line',
-          yAxisIndex: 0,
-        },
-        {
-          name: 'Humidity',
-          type: 'line',
-          yAxisIndex: 1,
-        },
+        areaLine(CHART_COLORS.primary, 0, 'Temperature'),
+        dashedLine(CHART_COLORS.secondary, 1, 'Humidity'),
       ],
-      animationEasing: 'elasticOut',
-      animationDelayUpdate: (idx) => idx * 5,
     };
   }
 
@@ -118,20 +106,8 @@ export class SmartHomePageComponent implements OnInit, OnDestroy {
         left: this.gridOffset,
       },
       series: [
-        {
-          smooth: true,
-          sampling: 'average',
-          name: 'Temperature',
-          type: 'line',
-          data: parsed.temperature,
-        },
-        {
-          smooth: true,
-          sampling: 'average',
-          name: 'Humidity',
-          type: 'line',
-          data: parsed.humidity,
-        },
+        { sampling: 'average', name: 'Temperature', type: 'line', data: parsed.temperature },
+        { sampling: 'average', name: 'Humidity', type: 'line', data: parsed.humidity },
       ],
     };
   }

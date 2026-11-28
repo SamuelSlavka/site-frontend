@@ -1,13 +1,24 @@
 @if ({ weather: (weather$ | async) }; as context) {
-  @if (context.weather) {
-    <div class="flex flex-col">
-      <span class="text-muted-foreground">{{ 'label.scheduled.weatherTitle' | translate }}</span>
-      <span class="text-xs text-muted-foreground">{{ 'label.measurement.temperature' | translate }}</span>
-      <span class="text-3xl font-medium">{{ context.weather.main.temp }} °C</span>
-      <span class="mt-2 text-xs text-muted-foreground">{{ 'label.measurement.feelsLike' | translate }}</span>
-      <span class="text-3xl font-medium">{{ context.weather.main.feels_like }} °C</span>
-      <span class="mt-2 text-xs text-muted-foreground">{{ 'label.scheduled.conditions' | translate }}</span>
-      <span class="text-3xl font-medium">{{ context.weather.weather[0].main }}</span>
+  @if (context.weather; as weather) {
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between">
+        <span class="eyebrow">{{ 'label.scheduled.weatherTitle' | translate }}</span>
+        <ng-icon [name]="icon(weather.weather[0].main)" size="1.5rem" color="var(--primary)" />
+      </div>
+      <div class="mt-4 text-5xl font-semibold tracking-tight tabular-nums">
+        {{ weather.main.temp | number: '1.0-1' }}<span class="text-2xl text-muted-foreground">°C</span>
+      </div>
+      <div class="mt-1 text-sm capitalize text-muted-foreground">{{ weather.weather[0].description }}</div>
+      <dl class="mt-auto grid grid-cols-2 gap-3 border-t pt-4 text-sm">
+        <div>
+          <dt class="text-xs text-muted-foreground">{{ 'label.measurement.feelsLike' | translate }}</dt>
+          <dd class="font-medium tabular-nums">{{ weather.main.feels_like | number: '1.0-1' }} °C</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted-foreground">{{ 'label.measurement.humidity' | translate }}</dt>
+          <dd class="font-medium tabular-nums">{{ weather.main.humidity }} %</dd>
+        </div>
+      </dl>
     </div>
   }
 }

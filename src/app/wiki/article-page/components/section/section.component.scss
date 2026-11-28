@@ -1,11 +1,15 @@
 .section-item {
-  transition: border-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: border-color 200ms ease;
 
   &:hover {
-    border-color: var(--primary);
+    border-color: rgb(161 166 245 / 50%);
   }
 }
 
-.section-title:hover {
-  color: var(--primary);
+.section-title {
+  transition: color 150ms ease;
+
+  &:hover {
+    color: var(--primary);
+  }
 }

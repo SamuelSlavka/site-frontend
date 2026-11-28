@@ -13,7 +13,6 @@ export type ActionIcon = keyof typeof ICONS;
 @Component({
   selector: 'app-action-item',
   templateUrl: './action-item.component.html',
-  styleUrls: ['./action-item.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgIcon],
   providers: [provideIcons({ lucidePlus, lucidePencil, lucideTrash2 })],
