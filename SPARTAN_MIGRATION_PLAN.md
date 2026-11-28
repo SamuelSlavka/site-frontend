@@ -12,15 +12,26 @@ Out of scope:
 
 | Phase | State |
 |---|---|
-| 0. Setup (Tailwind, spartan, theme) | Not started |
-| 1. Standalone migration | Not started |
-| 2. Generate helm components | Not started |
-| 3. Interactive components (modal, dropdown, collapse, tooltip) | Not started |
-| 4. Toasts (ngx-toastr → sonner) | Not started |
-| 5. Icons (Font Awesome → ng-icons/lucide) | Not started |
-| 6. Class rewrite, area by area | Not started |
-| 7. Remove Bootstrap, enable preflight | Not started |
-| 8. Verification | Not started |
+| 0. Setup (Tailwind, spartan, theme) | Done (`5bc8fec`) |
+| 1. Standalone migration | Done (`2c68116`) |
+| 2. Generate helm components | Done (`3416b47`) |
+| 3. Interactive components (modal, dropdown, collapse, tooltip) | Done (`a1ad322`) |
+| 4. Toasts (ngx-toastr → sonner) | Done (`dd595ab`) |
+| 5. Icons (Font Awesome → ng-icons/lucide) | Done, folded into phases 3 and 4 |
+| 6. Class rewrite, area by area | Done (`cdd86e6`) |
+| 7. Remove Bootstrap, enable preflight | Done (`67daa34`) |
+| 8. Verification | Done, except the logged-in flows (see below) |
+
+### Outcome (2026-11-28)
+
+- spartan-ng 1.11.0 (brain + helm in `src/app/ui/`), Tailwind 4, `@ng-icons` 33.x (34+ needs Angular 22).
+- Initial bundle 1.52 MB → 1.24 MB; global CSS 234 kB → 72 kB (prod build).
+- Build, `lint`, `lint:html` and all 40 unit tests pass.
+- Checked in a headless browser with a mocked API: dashboard (desktop + mobile), wiki list, article page, privacy, not-found;
+  the create/edit-article and delete-confirmation dialogs, checkboxes, tooltip, Escape-to-close and section collapse.
+- Not checked: anything that needs a real Keycloak login (login dropdown, admin page, smart-home charts, toasts after
+  saving).
+- `src/app/ui/` is excluded from ESLint; htmlhint's `id-class-value` rule is off because it rejects Tailwind classes.
 
 ## Current usage
 
