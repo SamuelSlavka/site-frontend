@@ -1,18 +1,12 @@
 /*
- * Tailwind v4 + spartan/ui entry. Plain CSS on purpose: Tailwind v4 is not meant to run through Sass.
- * Loaded before styles.scss (see angular.json).
- *
- * MIGRATION: Bootstrap is still loaded, wrapped in the low-priority `bootstrap` layer (styles.scss),
- * and Tailwind's preflight is left out so it doesn't fight Bootstrap's reboot. Once Bootstrap is gone,
- * drop `bootstrap` from the layer list and import preflight (or switch to `@import "tailwindcss"`).
+ * Global styles: Tailwind v4 + spartan/ui theme. Plain CSS on purpose: Tailwind v4 does not run through Sass.
  */
-@layer bootstrap, theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @import "@spartan-ng/brain/hlm-tailwind-preset.css";
 
-/* Breakpoints match Bootstrap's so responsive layouts don't shift. */
+/* Breakpoints kept from the old Bootstrap layout. */
 @theme {
   --breakpoint-sm: 576px;
   --breakpoint-md: 768px;
@@ -86,7 +80,22 @@
     @apply border-border outline-ring/50;
   }
 
+  html,
+  body {
+    height: 100%;
+  }
+
   body {
     @apply bg-background text-foreground font-sans;
   }
+}
+
+/* Rendered wiki markdown (revision component) uses the theme colors. */
+.prose-invert {
+  --tw-prose-invert-body: var(--foreground);
+  --tw-prose-invert-headings: var(--foreground);
+  --tw-prose-invert-links: var(--primary);
+  --tw-prose-invert-bold: var(--foreground);
+  --tw-prose-invert-hr: var(--border);
+  --tw-prose-invert-quote-borders: var(--border);
 }
