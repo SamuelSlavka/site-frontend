@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { NgModule, inject, provideAppInitializer } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { JWT_OPTIONS, JwtHelperService } from '@auth0/angular-jwt';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
@@ -16,7 +15,6 @@ import { ApiLoaderInterceptor } from './interceptors/api-loader.interceptor';
 import { ApiPrefixInterceptor } from './interceptors/api-prefix.interceptor';
 import { HttpErrorInterceptor } from './interceptors/http-error.interceptor';
 import { MeasurementState } from './store/state/measurements.state';
-import { provideClientHydration } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { ScheduledState } from './store/state/scheduled.state';
 
@@ -44,8 +42,6 @@ export function HttpLoaderFactory(http: HttpClient) {
   ],
   providers: [
     KeycloakService,
-    JwtHelperService,
-    { provide: JWT_OPTIONS, useValue: JWT_OPTIONS },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ApiLoaderInterceptor,
@@ -71,7 +67,6 @@ export function HttpLoaderFactory(http: HttpClient) {
         return initializerFn();
       }),
     provideHttpClient(withInterceptorsFromDi()),
-    provideClientHydration(),
     provideAnimations(),
   ],
 })
