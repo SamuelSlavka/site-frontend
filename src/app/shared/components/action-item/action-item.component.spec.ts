@@ -1,6 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
-import { faPlus } from '@fortawesome/free-solid-svg-icons';
 
 import { ActionItemComponent } from './action-item.component';
 
@@ -13,7 +11,6 @@ describe('ActionItemComponent', () => {
       imports: [ActionItemComponent]
     })
     .compileComponents();
-    TestBed.inject(FaIconLibrary).addIcons(faPlus);
 
     fixture = TestBed.createComponent(ActionItemComponent);
     component = fixture.componentInstance;

@@ -12,7 +12,6 @@ import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideStore } from '@ngxs/store';
 import { KeycloakAngularModule, KeycloakBearerInterceptor, KeycloakService } from 'keycloak-angular';
-import { provideToastr } from 'ngx-toastr';
 import { initializer } from 'src/utils/app-init';
 
 import { routes } from './app.routes';
@@ -43,7 +42,6 @@ export const appConfig: ApplicationConfig = {
         },
       }),
     ),
-    provideToastr({ timeOut: 1500, progressBar: true, positionClass: 'toast-bottom-right' }),
     KeycloakService,
     { provide: HTTP_INTERCEPTORS, useClass: ApiLoaderInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ApiPrefixInterceptor, multi: true },

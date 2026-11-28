@@ -7,7 +7,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { NgxsModule } from '@ngxs/store';
 import { KeycloakService } from 'keycloak-angular';
 import { BrnDialogRef } from '@spartan-ng/brain/dialog';
-import { ToastrModule } from 'ngx-toastr';
 
 /**
  * Global providers for every unit test (configured via `providersFile` in angular.json).
@@ -32,7 +31,6 @@ const testProviders = [
   importProvidersFrom(
     NgxsModule.forRoot([]),
     TranslateModule.forRoot(),
-    ToastrModule.forRoot(),
   ),
   KeycloakService,
   // Components opened with ModalService inject the dialog ref; specs render them standalone.

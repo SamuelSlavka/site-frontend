@@ -5,7 +5,7 @@ import { ArticleActions } from '../actions/article.actions';
 
 import { catchError, of, tap } from 'rxjs';
 import { ArticleService } from '@app/wiki/services/article.service';
-import { ToastrService } from 'ngx-toastr';
+import { NotificationService } from '@app/core/services/notification.service';
 
 export interface ArticleStateModel {
   articles: ArticleListItem[];
@@ -19,7 +19,7 @@ export interface ArticleStateModel {
 })
 @Injectable()
 export class ArticleState {
-  private toastr = inject(ToastrService);
+  private notify = inject(NotificationService);
   private articleService = inject(ArticleService);
 
   @Action(ArticleActions.GetOne)
@@ -29,7 +29,7 @@ export class ArticleState {
         ctx.patchState({ selected: article });
       }),
       catchError((error) => {
-        this.toastr.error('Creation failed');
+        this.notify.error('Creation failed');
         return of(error);
       }),
     );
@@ -44,7 +44,7 @@ export class ArticleState {
       }),
       catchError((error) => {
         ctx.patchState({ loading: false });
-        this.toastr.error('Failed to get articles');
+        this.notify.error('Failed to get articles');
         return of(error);
       }),
     );
@@ -56,10 +56,10 @@ export class ArticleState {
       tap((article) => {
         const state = ctx.getState();
         ctx.patchState({ articles: [article, ...state.articles] });
-        this.toastr.success('Article created');
+        this.notify.success('Article created');
       }),
       catchError((error) => {
-        this.toastr.error('Failed to create article');
+        this.notify.error('Failed to create article');
         return of(error);
       }),
     );
@@ -72,10 +72,10 @@ export class ArticleState {
         const state = ctx.getState();
         const updatedArticles = state.articles.filter((stateArt) => stateArt.id !== article.id);
         ctx.patchState({ articles: [article, ...updatedArticles] });
-        this.toastr.success('Article edited');
+        this.notify.success('Article edited');
       }),
       catchError((error) => {
-        this.toastr.error('Failed to edit article');
+        this.notify.error('Failed to edit article');
         return of(error);
       }),
     );
@@ -88,10 +88,10 @@ export class ArticleState {
         const state = ctx.getState();
         const updatedArticles = state.articles.filter((stateArt) => stateArt.id !== action.id);
         ctx.patchState({ articles: updatedArticles });
-        this.toastr.success('Article deleted');
+        this.notify.success('Article deleted');
       }),
       catchError((error) => {
-        this.toastr.error('Failed to delete article');
+        this.notify.error('Failed to delete article');
         return of(error);
       }),
     );

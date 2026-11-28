@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Action, Selector, State, StateContext } from '@ngxs/store';
 
 import { catchError, of, tap } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
+import { NotificationService } from '@app/core/services/notification.service';
 import { Forecast, Stocks, Weather } from '../models/scheduled.model';
 import { ScheduledService } from '@app/core/services/scheduled.service';
 import { ScheduledActions } from '../actions/scheduled.actions';
@@ -26,7 +26,7 @@ export interface ScheduledStateModel {
 })
 @Injectable()
 export class ScheduledState {
-  private toastr = inject(ToastrService);
+  private notify = inject(NotificationService);
   private scheduledService = inject(ScheduledService);
 
   @Action(ScheduledActions.GetLatestWeather)
@@ -38,7 +38,7 @@ export class ScheduledState {
       }),
       catchError((error) => {
         ctx.patchState({ loading: false });
-        this.toastr.error('Get weather failed');
+        this.notify.error('Get weather failed');
         return of(error);
       }),
     );
@@ -64,7 +64,7 @@ export class ScheduledState {
       }),
       catchError((error) => {
         ctx.patchState({ loading: false });
-        this.toastr.error('Get forecast failed');
+        this.notify.error('Get forecast failed');
         return of(error);
       }),
     );
@@ -79,7 +79,7 @@ export class ScheduledState {
       }),
       catchError((error) => {
         ctx.patchState({ loading: false });
-        this.toastr.error('Get stocks failed');
+        this.notify.error('Get stocks failed');
         return of(error);
       }),
     );
