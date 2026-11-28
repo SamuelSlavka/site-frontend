@@ -1,6 +1,7 @@
 export const environment = {
   appName: 'site-frontend',
-  serverUrl: 'http://localhost:8090/api/v1/',
+  // relative: `npm start` proxies /api to the backend (proxy.conf.json), so the browser sees one origin and no CORS
+  serverUrl: '/api/v1/',
   production: false,
   i18nPrefix: '',
   defaultLanguage: 'en',
