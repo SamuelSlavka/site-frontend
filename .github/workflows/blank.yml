@@ -11,10 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install yarn
-        run: npm install -g yarn
       - name: Build App
-        run: yarn install && yarn run build:prod
+        run: npm install && npm run build:prod
       - name: Run a multi-line script
         run: |
           mkdir ../build
@@ -29,7 +27,7 @@ jobs:
           key: ${{ secrets.KEY }}
           source: "deploy.tar"
           target: "/site-frontend"
-      
+
       - name: unpack build
         uses: appleboy/ssh-action@master
         with:
@@ -43,4 +41,4 @@ jobs:
             rm -rf deploy.tar
             cd ~/site
             docker-compose restart nginx
-            
+
