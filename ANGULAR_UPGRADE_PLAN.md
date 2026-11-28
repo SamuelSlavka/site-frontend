@@ -1,8 +1,8 @@
 # Angular 22 Upgrade Plan
 
-Target: Angular **22.3.0** (latest). Branch: `angular22-upgrade`. Package manager: Yarn 1.22.22.
+Target: Angular **22.3.0** (latest). Branches: `angular22-upgrade` (to 21), `angular-22` (to 22, on top of `spartan-migration`). Package manager: Yarn 1.22.22.
 
-## Status (2026-11-26)
+## Status (2026-11-28)
 
 | Step | State |
 |---|---|
@@ -10,8 +10,24 @@ Target: Angular **22.3.0** (latest). Branch: `angular22-upgrade`. Package manage
 | Angular 21 ecosystem libs (ng-bootstrap 20, ngxs 21, keycloak-angular 21, ngx-markdown 21, ngx-echarts 21, angular-fontawesome 4) | Done (`523ebba`) |
 | Angular 21 core (21.2.26), CLI/build 21.2.31, TypeScript 5.9.3 | Done (Phase A) — dev + prod build pass |
 | Phase B step 0: test/lint tooling, build warnings | Done |
-| Phase B cleanup (deps) | Next |
-| Angular 22 | Not started |
+| Phase B cleanup (deps) | Done: unused deps removed; Bootstrap, toastr and Font Awesome replaced by spartan-ng (see `SPARTAN_MIGRATION_PLAN.md`) |
+| Angular 22 | Done (branch `angular-22`) |
+
+### Angular 22 (2026-11-28)
+
+- Angular / CLI / build 22.3.0, CDK 22.3, TypeScript 6.0.3, zone.js 0.16.3.
+- Libraries: `@ngxs/store` 22, `keycloak-angular` 22 (`keycloak-js` stays 24), `ngx-markdown` 22.1.1 with
+  `emoji-toolkit` 11 and `prismjs` 1.30, `ngx-echarts` 22 with `echarts` 6 (ngx-echarts 22's types need echarts 6),
+  `angular-eslint` 22.8. `@ngx-translate` 15 and `@ng-icons` 33 already allow Angular 22; spartan-ng 1.11 allows 21–22.
+- Migrations kept: `withXhr()` on `provideHttpClient`, `ChangeDetectionStrategy.Eager` on the 10 components that were
+  not OnPush, and the extended-diagnostics suppressions in `tsconfig.app.json` / `tsconfig.spec.json`.
+- `$safeNavigationMigration()` wrappers removed: every affected input already accepts `undefined`.
+- ESLint `prefer-on-push-component-change-detection` is off until those 10 components move to OnPush (picture,
+  forecast and smart-home mutate state in async callbacks, so they need signals or `markForCheck` first).
+- `marked-katex-extension` is listed in `externalDependencies`: ngx-markdown 22 dynamically imports it (optional,
+  KaTeX isn't used) and the dev server failed to resolve it.
+- Verified: build, build:prod, lint, lint:html, unit tests; dashboard (charts on echarts 6) and wiki dialogs in a
+  headless browser with a mocked API. Keycloak login flows are still unverified.
 
 ### Tooling (Phase B step 0)
 

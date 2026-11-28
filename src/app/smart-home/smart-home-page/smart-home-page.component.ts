@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MeasurementActions } from '@app/core/store/actions/measurement.actions';
 import { ParsedMeasurements } from '@app/core/store/models/measurement.model';
 import { MeasurementState } from '@app/core/store/state/measurements.state';
@@ -15,6 +15,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 @Component({
     selector: 'app-smart-home-page',
     templateUrl: './smart-home-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NavComponent, NgxEchartsDirective, BasePageComponent, AsyncPipe, TranslateModule, HlmButton]
 })
 export class SmartHomePageComponent implements OnInit, OnDestroy {

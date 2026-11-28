@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DevicesService } from '@app/core/services/devices.service';
@@ -17,6 +17,7 @@ import { HlmLabel } from '@spartan-ng/helm/label';
 @Component({
     selector: 'app-admin',
     templateUrl: './admin.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NavComponent, FormsModule, ReactiveFormsModule, BasePageComponent, AsyncPipe, TranslateModule, HlmButton, HlmCheckbox, HlmInput, HlmLabel]
 })
 export class AdminComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ScheduledActions } from '@app/core/store/actions/scheduled.actions';
 import { Weather } from '@app/core/store/models/scheduled.model';
 import { Store } from '@ngxs/store';
@@ -10,6 +10,7 @@ import { AsyncPipe } from '@angular/common';
 @Component({
     selector: 'app-weather',
     templateUrl: './weather.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslateModule, AsyncPipe]
 })
 export class WeatherComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ScheduledActions } from '@app/core/store/actions/scheduled.actions';
 import { ParsedMeasurements } from '@app/core/store/models/measurement.model';
 import { ScheduledState } from '@app/core/store/state/scheduled.state';
@@ -12,6 +12,7 @@ import { AsyncPipe } from '@angular/common';
 @Component({
     selector: 'app-forecast',
     templateUrl: './forecast.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgxEchartsDirective, TranslateModule, AsyncPipe]
 })
 export class ForecastComponent implements OnInit, OnDestroy {

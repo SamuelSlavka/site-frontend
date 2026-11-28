@@ -17,6 +17,10 @@ module.exports = defineConfig([
     ],
     processor: angular.processInlineTemplates,
     rules: {
+      // The Angular 22 update pinned 10 components to `ChangeDetectionStrategy.Eager` to keep pre-v22 behavior.
+      // Several mutate state in async callbacks (picture, forecast, smart-home), so moving them to OnPush
+      // needs signals/markForCheck first. Turn this back on once that's done.
+      "@angular-eslint/prefer-on-push-component-change-detection": "off",
       "@angular-eslint/directive-selector": [
         "error",
         {

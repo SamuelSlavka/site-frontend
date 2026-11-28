@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SessionService } from '@app/wiki/services/session.service';
 import { KeycloakService } from 'keycloak-angular';
@@ -19,6 +19,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
     selector: 'app-dashboard-page',
     templateUrl: './dashboard-page.component.html',
     styleUrls: ['./dashboard-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NavComponent, MeasurementComponent, WeatherComponent, PictureComponent, ForecastComponent, BasePageComponent, TranslateModule, AsyncPipe, HlmButton]
 })
 export class DashboardPageComponent implements OnInit {

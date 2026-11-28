@@ -54,7 +54,10 @@
                 "."
               ]
             },
-            "browser": "src/main.ts"
+            "browser": "src/main.ts",
+            "externalDependencies": [
+              "marked-katex-extension"
+            ]
           },
           "configurations": {
             "production": {
