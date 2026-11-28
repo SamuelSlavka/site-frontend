@@ -6,12 +6,12 @@ The app uses two environments. By default `environment.development.ts` is used. 
 
 to run:
 
-    $ yarn run start
+    $ npm run start
 
 to build:
 
-    $ yarn run build
+    $ npm run build
 
 to test:
 
-    $ yarn run test
+    $ npm run test
