@@ -1,4 +1,3 @@
-import { SharedModule } from 'src/app/shared/shared.module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LoginPromptComponent } from './login-prompt.component';
@@ -9,7 +8,7 @@ describe('LoginPromptComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SharedModule]
+      imports: [LoginPromptComponent]
     })
     .compileComponents();
   });

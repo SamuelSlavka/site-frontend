@@ -1,31 +1,30 @@
-<div class="m-3">
-  <form [formGroup]="form">
-    <div class="row m-0 fw-bold h5 mb-3">
-      @if (!isEdit) {
-        <span class="p-0">{{ 'label.section.create' | translate }}</span>
-      }
-      @if (isEdit) {
-        <span class="p-0">{{ 'label.section.edit' | translate }}</span>
-      }
-    </div>
-    <div class="row m-0 mt-3">
-      <label class="p-0" for="inputTitle">{{ 'label.section.title' | translate }}</label>
-      <input name="inputTitle" class="w-100" formControlName="title" />
-    </div>
-    <div class="row m-0 mt-3">
-      <label class="p-0" for="inputText">{{ 'label.section.text' | translate }}</label>
-      <textarea
-        name="inputText"
-        class="w-100 input-text-area"
-        formControlName="text"
-        #textArea
-        (click)="autoResize(textArea)"
-        (input)="autoResize(textArea)"
-      ></textarea>
-    </div>
-    <div class="d-flex flex-row-reverse mt-3">
-      <button [disabled]="!form.valid" class="btn btn-primary" (click)="save()">{{ 'button.save' | translate }}</button>
-      <button class="btn btn-primary mx-3" (click)="cancel()">{{ 'button.cancel' | translate }}</button>
-    </div>
-  </form>
-</div>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <hlm-dialog-header>
+    <h3 hlmDialogTitle class="text-lg font-bold">
+      {{ (isEdit ? 'label.section.edit' : 'label.section.create') | translate }}
+    </h3>
+  </hlm-dialog-header>
+
+  <div class="mt-4 flex flex-col gap-2">
+    <label hlmLabel for="section-title">{{ 'label.section.title' | translate }}</label>
+    <input hlmInput id="section-title" class="w-full" formControlName="title" />
+  </div>
+
+  <div class="mt-4 flex flex-col gap-2">
+    <label hlmLabel for="section-text">{{ 'label.section.text' | translate }}</label>
+    <textarea
+      hlmTextarea
+      id="section-text"
+      class="min-h-60 w-full"
+      formControlName="text"
+      #textArea
+      (click)="autoResize(textArea)"
+      (input)="autoResize(textArea)"
+    ></textarea>
+  </div>
+
+  <hlm-dialog-footer class="mt-6">
+    <button hlmBtn variant="secondary" type="button" (click)="cancel()">{{ 'button.cancel' | translate }}</button>
+    <button hlmBtn type="submit" [disabled]="!form.valid">{{ 'button.save' | translate }}</button>
+  </hlm-dialog-footer>
+</form>

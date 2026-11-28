@@ -1,19 +1,27 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DevicesService } from '@app/core/services/devices.service';
 import { SimpleDevice } from '@app/core/store/models/device.model';
-import { ToastrService } from 'ngx-toastr';
+import { NotificationService } from '@app/core/services/notification.service';
 import { Observable, take } from 'rxjs';
+import { NavComponent } from '../shared/components/nav/nav.component';
+import { AsyncPipe } from '@angular/common';
+import { BasePageComponent } from '../shared/components/base-page/base-page.component';
+import { TranslateModule } from '@ngx-translate/core';
 
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCheckbox } from '@spartan-ng/helm/checkbox';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmLabel } from '@spartan-ng/helm/label';
 @Component({
     selector: 'app-admin',
     templateUrl: './admin.component.html',
-    styleUrls: ['./admin.component.css'],
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NavComponent, FormsModule, ReactiveFormsModule, BasePageComponent, AsyncPipe, TranslateModule, HlmButton, HlmCheckbox, HlmInput, HlmLabel]
 })
 export class AdminComponent implements OnInit {
-  private toastr = inject(ToastrService);
+  private notify = inject(NotificationService);
   private router = inject(Router);
   private fb = inject(FormBuilder);
   private devicesService = inject(DevicesService);
@@ -32,11 +40,11 @@ export class AdminComponent implements OnInit {
   createDevice() {
     this.devicesService.createDevice(this.form.value).subscribe({
       next: () => {
-        this.toastr.success('device created');
+        this.notify.success('device created');
         this.fetchDevices();
       },
       error: () => {
-        this.toastr.error('creation failed');
+        this.notify.error('creation failed');
       },
     });
   }
@@ -44,11 +52,11 @@ export class AdminComponent implements OnInit {
   deleteDevice(id: string | undefined) {
     this.devicesService.deleteDevice(id).subscribe({
       next: () => {
-        this.toastr.success('device deleted');
+        this.notify.success('device deleted');
         this.fetchDevices();
       },
       error: () => {
-        this.toastr.error('delete failed');
+        this.notify.error('delete failed');
       },
     });
   }
@@ -57,7 +65,7 @@ export class AdminComponent implements OnInit {
     this.devices$ = this.devicesService.getAllSmallDevices();
     this.devices$.pipe(take(1)).subscribe({
       error: (error) => {
-        this.toastr.error('fetch failed');
+        this.notify.error('fetch failed');
         console.error(error);
       },
     });

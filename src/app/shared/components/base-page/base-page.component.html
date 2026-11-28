@@ -2,17 +2,15 @@
   <app-nav [title]="'Site'"></app-nav>
 </ng-template>
 
-<div class="container-fluid h-100 d-flex flex-column px-1 py-2">
-  <div class="row flex-shrink-0 mx-0 mx-xs-2 justify-content-center content-container">
-    <div class="col-xl-6 col-lg-7 col-md-8 col-sm-10 col-12 px-0">
+<div class="flex h-full flex-col px-1 py-2">
+  <div class="content-container flex shrink-0 justify-center">
+    <div class="w-full sm:w-10/12 md:w-8/12 lg:w-7/12 xl:w-6/12">
       <ng-container *ngTemplateOutlet="navTemplate ? navTemplate : baseNav"></ng-container>
     </div>
   </div>
   @if (showContent) {
-    <div
-      class="row flex-fill mx-0 justify-content-center overflow-y-auto content-container rounded min-h-0"
-      >
-      <div class="col-xl-6 col-lg-7 col-md-8 col-sm-10 col-12 px-0 mh-100">
+    <div class="content-container flex min-h-0 flex-1 justify-center overflow-y-auto rounded-lg">
+      <div class="max-h-full w-full sm:w-10/12 md:w-8/12 lg:w-7/12 xl:w-6/12">
         <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>
       </div>
     </div>

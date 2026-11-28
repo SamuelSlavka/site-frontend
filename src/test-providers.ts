@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { importProvidersFrom } from '@angular/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -6,8 +6,7 @@ import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxsModule } from '@ngxs/store';
 import { KeycloakService } from 'keycloak-angular';
-import { BsModalRef, ModalOptions } from 'ngx-bootstrap/modal';
-import { ToastrModule } from 'ngx-toastr';
+import { BrnDialogRef } from '@spartan-ng/brain/dialog';
 
 /**
  * Global providers for every unit test (configured via `providersFile` in angular.json).
@@ -25,18 +24,17 @@ globalThis.ResizeObserver ??= class {
 };
 
 const testProviders = [
-  provideHttpClient(),
+  provideHttpClient(withXhr()),
   provideHttpClientTesting(),
   provideRouter([]),
   provideNoopAnimations(),
   importProvidersFrom(
     NgxsModule.forRoot([]),
     TranslateModule.forRoot(),
-    ToastrModule.forRoot(),
   ),
   KeycloakService,
-  BsModalRef,
-  { provide: ModalOptions, useValue: { initialState: {} } },
+  // Components opened with ModalService inject the dialog ref; specs render them standalone.
+  { provide: BrnDialogRef, useValue: { close: noop } },
 ];
 
 export default testProviders;

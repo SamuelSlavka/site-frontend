@@ -1,7 +1,7 @@
+import { provideEchartsCore } from 'ngx-echarts';
 import { NgxsModule } from '@ngxs/store';
 import { MeasurementState } from 'src/app/core/store/state/measurements.state';
 import { ScheduledState } from 'src/app/core/store/state/scheduled.state';
-import { SmartHomeModule } from 'src/app/smart-home/smart-home.module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SmartHomePageComponent } from './smart-home-page.component';
@@ -12,7 +12,8 @@ describe('SmartHomePageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SmartHomeModule, NgxsModule.forFeature([MeasurementState, ScheduledState])]
+      imports: [SmartHomePageComponent, NgxsModule.forFeature([MeasurementState, ScheduledState])],
+      providers: [provideEchartsCore({ echarts: () => import('echarts') })],
     })
     .compileComponents();
   });

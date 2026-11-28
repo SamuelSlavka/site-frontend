@@ -5,27 +5,29 @@ import { ArticleActions } from '@app/wiki/store/actions/article.actions';
 import { ArticleListItem, CreateArticle } from '@app/wiki/store/models/article.model';
 import { ArticleState } from '@app/wiki/store/state/article.state';
 import { Store } from '@ngxs/store';
-import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { filter } from 'rxjs';
 
-import { ArticleFormComponent } from '../article-form/article-form.component';
+import { ModalService } from '@app/shared/services/modal.service';
+import { ArticleFormComponent, ArticleFormContext } from '../article-form/article-form.component';
+import { PlaceholderComponent } from '../../../../shared/components/placeholder/placeholder.component';
+import { HasAccessDirective } from '../../../../shared/directives/has-access.directive';
+import { ActionItemComponent } from '../../../../shared/components/action-item/action-item.component';
+import { TranslateModule } from '@ngx-translate/core';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-article-list',
     templateUrl: './article-list.component.html',
-    styleUrls: ['./article-list.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+    imports: [PlaceholderComponent, HasAccessDirective, ActionItemComponent, TranslateModule, AsyncPipe]
 })
 export class ArticleListComponent {
   private router = inject(Router);
   private store = inject(Store);
-  private modalService = inject(BsModalService);
+  private modal = inject(ModalService);
 
   @Input() articles!: ArticleListItem[];
   loading$ = this.store.select(ArticleState.loading);
-
-  bsModalRef?: BsModalRef;
 
   viewArticle(article: ArticleListItem) {
     this.router.navigate([
@@ -35,19 +37,18 @@ export class ArticleListComponent {
   }
 
   edit(article: ArticleListItem) {
-    this.bsModalRef = this.modalService.show(ArticleFormComponent, {
-      initialState: {
+    this.modal
+      .open<CreateArticle, ArticleFormContext>(ArticleFormComponent, {
         isEdit: true,
         initData: {
           title: article.title,
           isPrivate: article.isPrivate,
           isPubliclyEditable: article.isPubliclyEditable,
         },
-      },
-    });
-    this.bsModalRef.content.onClose.subscribe((res: CreateArticle) => {
-      this.store.dispatch(new ArticleActions.Edit(res, article.id));
-    });
+      })
+      .subscribe((res) => {
+        this.store.dispatch(new ArticleActions.Edit(res, article.id));
+      });
   }
 
   stopPropagation(event$: Event) {
@@ -55,12 +56,12 @@ export class ArticleListComponent {
   }
 
   delete(article: ArticleListItem) {
-    this.bsModalRef = this.modalService.show(ConfirmationModalComponent, {
-      initialState: { label: 'Do you want to delete this article?' },
-    });
-    this.bsModalRef.content.onClose.pipe(filter((res: boolean) => res)).subscribe(() => {
-      this.store.dispatch(new ArticleActions.Delete(article.id));
-    });
+    this.modal
+      .open<boolean>(ConfirmationModalComponent, { label: 'Do you want to delete this article?' })
+      .pipe(filter(Boolean))
+      .subscribe(() => {
+        this.store.dispatch(new ArticleActions.Delete(article.id));
+      });
   }
 
   dropdown(event: Event) {

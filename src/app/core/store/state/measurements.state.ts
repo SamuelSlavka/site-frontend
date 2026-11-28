@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Action, Selector, State, StateContext } from '@ngxs/store';
 
 import { catchError, of, tap } from 'rxjs';
-import { ToastrService } from 'ngx-toastr';
+import { NotificationService } from '@app/core/services/notification.service';
 import { Measurement, ParsedMeasurements } from '../models/measurement.model';
 import { MeasurementActions } from '../actions/measurement.actions';
 import { MeasurementService } from '@app/core/services/measurement.service';
@@ -27,7 +27,7 @@ export interface MeasurementStateModel {
 })
 @Injectable()
 export class MeasurementState {
-  private toastr = inject(ToastrService);
+  private notify = inject(NotificationService);
   private measurementService = inject(MeasurementService);
   private devicesService = inject(DevicesService);
 
@@ -40,7 +40,7 @@ export class MeasurementState {
       }),
       catchError((error) => {
         ctx.patchState({ loading: false });
-        this.toastr.error('Get latest failed');
+        this.notify.error('Get latest failed');
         return of(error);
       }),
     );
@@ -55,7 +55,7 @@ export class MeasurementState {
       }),
       catchError((error) => {
         ctx.patchState({ loading: false });
-        this.toastr.error('Get latest failed');
+        this.notify.error('Get latest failed');
         return of(error);
       }),
     );
@@ -83,7 +83,7 @@ export class MeasurementState {
       }),
       catchError((error) => {
         ctx.patchState({ loading: false });
-        this.toastr.error('Failed to get articles');
+        this.notify.error('Failed to get articles');
         return of(error);
       }),
     );

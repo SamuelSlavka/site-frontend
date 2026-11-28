@@ -1,10 +1,7 @@
 @if (loading | async) {
-  <p class="placeholder-glow">
-    @for (_ of [].constructor(count); track _) {
-      <span
-        class="placeholder col-12 rounded bg-dark mb-1"
-        [ngStyle]="{ height: height + 'rem' }"
-      ></span>
+  <div class="mb-4 flex flex-col gap-1">
+    @for (_ of [].constructor(count); track $index) {
+      <span class="block w-full animate-pulse rounded-lg bg-card" [ngStyle]="{ height: height + 'rem' }"></span>
     }
-  </p>
+  </div>
 }

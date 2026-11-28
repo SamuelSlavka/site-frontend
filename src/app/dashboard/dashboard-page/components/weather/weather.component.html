@@ -1,27 +1,13 @@
 @if ({ weather: (weather$ | async) }; as context) {
-  <div>
-    @if (context.weather) {
-      <div>
-        <span class="text-muted p-0">{{ 'label.scheduled.weatherTitle' | translate }}</span>
-        <div class="row m-0 p-0 sub-header">
-          <span class="text-muted p-0">{{ 'label.measurement.temperature' | translate }}</span>
-        </div>
-        <div class="row m-0 p-0">
-          <span class="h3 m-0 p-0">{{ context.weather.main.temp }} °C</span>
-        </div>
-        <div class="row m-0 p-0 mt-2 sub-header">
-          <span class="text-muted p-0">{{ 'label.measurement.feelsLike' | translate }}</span>
-        </div>
-        <div class="row m-0 p-0">
-          <span class="h3 m-0 p-0">{{ context.weather.main.feels_like }} °C</span>
-        </div>
-        <div class="row m-0 p-0 mt-2 sub-header">
-          <span class="text-muted p-0">{{ 'label.scheduled.conditions' | translate }}</span>
-        </div>
-        <div class="row m-0 p-0">
-          <span class="h3 m-0 p-0">{{ context.weather.weather[0].main }}</span>
-        </div>
-      </div>
-    }
-  </div>
+  @if (context.weather) {
+    <div class="flex flex-col">
+      <span class="text-muted-foreground">{{ 'label.scheduled.weatherTitle' | translate }}</span>
+      <span class="text-xs text-muted-foreground">{{ 'label.measurement.temperature' | translate }}</span>
+      <span class="text-3xl font-medium">{{ context.weather.main.temp }} °C</span>
+      <span class="mt-2 text-xs text-muted-foreground">{{ 'label.measurement.feelsLike' | translate }}</span>
+      <span class="text-3xl font-medium">{{ context.weather.main.feels_like }} °C</span>
+      <span class="mt-2 text-xs text-muted-foreground">{{ 'label.scheduled.conditions' | translate }}</span>
+      <span class="text-3xl font-medium">{{ context.weather.weather[0].main }}</span>
+    </div>
+  }
 }

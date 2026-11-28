@@ -1,16 +1,26 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SessionService } from '@app/wiki/services/session.service';
 import { KeycloakService } from 'keycloak-angular';
 import { BehaviorSubject } from 'rxjs';
 import { Store } from '@ngxs/store';
 import { MeasurementActions } from '@app/core/store/actions/measurement.actions';
+import { NavComponent } from '../../shared/components/nav/nav.component';
+import { MeasurementComponent } from './components/measurement/measurement.component';
+import { WeatherComponent } from './components/weather/weather.component';
+import { PictureComponent } from './components/picture/picture.component';
+import { ForecastComponent } from './components/forecast/forecast.component';
+import { BasePageComponent } from '../../shared/components/base-page/base-page.component';
+import { TranslateModule } from '@ngx-translate/core';
+import { AsyncPipe } from '@angular/common';
 
+import { HlmButton } from '@spartan-ng/helm/button';
 @Component({
     selector: 'app-dashboard-page',
     templateUrl: './dashboard-page.component.html',
     styleUrls: ['./dashboard-page.component.scss'],
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NavComponent, MeasurementComponent, WeatherComponent, PictureComponent, ForecastComponent, BasePageComponent, TranslateModule, AsyncPipe, HlmButton]
 })
 export class DashboardPageComponent implements OnInit {
   private keycloakService = inject(KeycloakService);
