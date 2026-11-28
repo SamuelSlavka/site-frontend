@@ -1,19 +1,27 @@
 /* Global styles. Theme variables live in styles/_variables.scss. */
+@use 'sass:meta';
 @use 'variables' as vars;
 
 @use 'styles/app';
 
-@use 'bootstrap/scss/bootstrap' with (
-  $primary: vars.$primary,
-  $secondary: vars.$secondary,
-  $success: vars.$success,
-  $info: vars.$info,
-  $warning: vars.$warning,
-  $danger: vars.$danger,
-  $light: vars.$light,
-  $dark: vars.$dark,
-  $theme-colors: vars.$theme-colors,
-  $body-bg: vars.$body-bg,
-  $body-bg-dark: vars.$body-bg-dark,
-  $border-radius: vars.$border-radius
-);
+/* MIGRATION: Bootstrap sits in the lowest-priority `bootstrap` layer (declared in tailwind.css) so
+   Tailwind utilities and spartan components win over it. Removed at the end of the migration. */
+@layer bootstrap {
+  @include meta.load-css(
+    'bootstrap/scss/bootstrap',
+    $with: (
+      'primary': vars.$primary,
+      'secondary': vars.$secondary,
+      'success': vars.$success,
+      'info': vars.$info,
+      'warning': vars.$warning,
+      'danger': vars.$danger,
+      'light': vars.$light,
+      'dark': vars.$dark,
+      'theme-colors': vars.$theme-colors,
+      'body-bg': vars.$body-bg,
+      'body-bg-dark': vars.$body-bg-dark,
+      'border-radius': vars.$border-radius,
+    )
+  );
+}
