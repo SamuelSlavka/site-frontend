@@ -1,4 +1,4 @@
-name: Server Build & Push
+name: Build & deploy
 
 on:
   push:
@@ -6,39 +6,46 @@ on:
       - main
   workflow_dispatch:
 
+concurrency: # never run two deploys against the server at once
+  group: deploy-frontend
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build App
-        run: npm install && npm run build:prod
-      - name: Run a multi-line script
-        run: |
-          mkdir ../build
-          cp -TR ./dist/site-frontend/browser ../build
-          tar -cvf deploy.tar ../build/
+        run: npm ci && npm run build:prod
+      - name: Package
+        run: tar -czf deploy.tar.gz -C dist/site-frontend/browser .
 
-      - name: copy file via ssh key
-        uses: appleboy/scp-action@master
+      - name: Upload build
+        uses: appleboy/scp-action@v1
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.KEY }}
-          source: "deploy.tar"
+          source: "deploy.tar.gz"
           target: "/site-frontend"
 
-      - name: unpack build
-        uses: appleboy/ssh-action@master
+      # Each build is unpacked into its own releases/<sha> directory and nginx serves the "current" symlink.
+      # Switching the symlink is atomic, so visitors never see a half-extracted build and nginx needs no restart.
+      # Roll back with: ln -sfn releases/<older-sha> /site-frontend/current
+      - name: Activate release
+        uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.KEY }}
           script: |
+            set -euo pipefail
             cd /site-frontend
-            rm -rf build
-            tar -xvf deploy.tar
-            rm -rf deploy.tar
-            cd ~/site
-            docker-compose restart nginx
-
+            release=releases/${{ github.sha }}
+            rm -rf "$release" && mkdir -p "$release"
+            tar -xzf deploy.tar.gz -C "$release"
+            rm deploy.tar.gz
+            test -f "$release/index.html"
+            ln -sfn "$release" current.tmp && mv -T current.tmp current
+            # keep the 5 newest releases for rollback
+            ls -1dt releases/*/ | tail -n +6 | xargs -r rm -rf
