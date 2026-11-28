@@ -2,20 +2,26 @@
   <div
     hlmCollapsible
     [(expanded)]="expanded"
-    class="relative rounded-lg bg-card"
-    [class]="context.selected && context.selected.depth > 0 ? 'section-item my-2 border-l p-4 pr-0' : ''"
+    class="relative"
+    [class]="context.selected && context.selected.depth > 0 ? 'section-item my-4 border-l-2 pl-4 sm:pl-5' : 'tile p-5 sm:p-8'"
   >
     @if (context.selected?.title) {
       <button
         hlmCollapsibleTrigger
         type="button"
-        class="section-title mb-2 flex w-full cursor-pointer items-center text-left"
+        class="section-title mb-3 flex w-full cursor-pointer items-center gap-3 text-left"
       >
-        <span class="flex-1 text-xl font-medium">{{ context.selected?.title }}</span>
+        <span
+          class="flex-1 font-semibold tracking-tight"
+          [class]="context.selected?.depth ? 'text-lg' : 'text-2xl sm:text-3xl'"
+          >{{ context.selected?.title }}</span
+        >
         <ng-icon
-          [name]="expanded ? 'lucideChevronUp' : 'lucideChevronDown'"
-          size="0.875rem"
-          class="mr-4 opacity-50"
+          name="lucideChevronDown"
+          size="1rem"
+          color="var(--muted-foreground)"
+          class="transition-transform duration-200"
+          [class.rotate-180]="expanded"
         />
       </button>
     }
@@ -42,7 +48,7 @@
       }
       <ng-template [isPublic]="isPublic" [appHasAccess]="context.selected?.createdBy">
         @if (context.selected?.depth === 0 && (showActions$ | async)) {
-          <button hlmBtn variant="outline" type="button" class="my-4" (click)="add(selected, context.isLoggedIn)">
+          <button hlmBtn variant="outline" type="button" class="mt-6" (click)="add(selected, context.isLoggedIn)">
             <ng-icon name="lucidePlus" />
             {{ (context.selected?.subsections ? 'action.section.add' : 'action.section.createFirst') | translate }}
           </button>

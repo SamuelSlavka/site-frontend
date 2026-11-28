@@ -14,12 +14,15 @@ import { HasAccessDirective } from '../../../../shared/directives/has-access.dir
 import { ActionItemComponent } from '../../../../shared/components/action-item/action-item.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AsyncPipe } from '@angular/common';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideBookOpen, lucideChevronRight } from '@ng-icons/lucide';
 
 @Component({
     selector: 'app-article-list',
     templateUrl: './article-list.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [PlaceholderComponent, HasAccessDirective, ActionItemComponent, TranslateModule, AsyncPipe]
+    imports: [PlaceholderComponent, HasAccessDirective, ActionItemComponent, TranslateModule, AsyncPipe, NgIcon],
+    providers: [provideIcons({ lucideBookOpen, lucideChevronRight })],
 })
 export class ArticleListComponent {
   private router = inject(Router);

@@ -3,26 +3,37 @@
 }
 
 @if (articles.length === 0 && (loading$ | async) !== true) {
-  <div class="text-center">
-    <span class="mx-4 text-base font-medium">{{ 'label.article.notFound' | translate }}</span>
+  <div class="tile flex flex-col items-center gap-2 px-6 py-12 text-center">
+    <ng-icon name="lucideBookOpen" size="1.75rem" color="var(--muted-foreground)" />
+    <span class="text-sm text-muted-foreground">{{ 'label.article.notFound' | translate }}</span>
   </div>
 }
 
-<ul class="w-full p-1">
-  @for (article of articles; track article) {
-    <li
-      class="mt-1 flex cursor-pointer items-center rounded-lg bg-card p-2 shadow-sm ring-4 ring-transparent transition-shadow duration-500 hover:ring-primary"
-      tabindex="0"
-      (click)="viewArticle(article)"
-      (keydown.enter)="viewArticle(article)"
-    >
-      <div class="my-2 flex-1 px-2">{{ article.title }}</div>
-      <ng-template [appHasAccess]="article.createdBy">
-        <div class="my-2 ml-auto flex">
-          <app-action-item [text]="'delete'" icon="trash-can" (action)="delete(article)" size="bg"></app-action-item>
-          <app-action-item [text]="'edit'" icon="pen" (action)="edit(article)" size="bg"></app-action-item>
-        </div>
-      </ng-template>
-    </li>
-  }
-</ul>
+@if (articles.length) {
+  <ul class="tile w-full divide-y divide-border overflow-hidden">
+    @for (article of articles; track article) {
+      <li
+        class="group flex cursor-pointer items-center gap-3 px-4 py-3.5 transition-colors hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:outline-offset-[-2px]"
+        tabindex="0"
+        (click)="viewArticle(article)"
+        (keydown.enter)="viewArticle(article)"
+      >
+        <span class="min-w-0 flex-1 truncate font-medium">{{ article.title }}</span>
+        <ng-template [appHasAccess]="article.createdBy">
+          <div
+            class="flex items-center gap-1 transition-opacity pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100"
+          >
+            <app-action-item [text]="'edit'" icon="pen" (action)="edit(article)"></app-action-item>
+            <app-action-item [text]="'delete'" icon="trash-can" (action)="delete(article)"></app-action-item>
+          </div>
+        </ng-template>
+        <ng-icon
+          name="lucideChevronRight"
+          size="1rem"
+          color="var(--muted-foreground)"
+          class="transition-transform group-hover:translate-x-0.5"
+        />
+      </li>
+    }
+  </ul>
+}

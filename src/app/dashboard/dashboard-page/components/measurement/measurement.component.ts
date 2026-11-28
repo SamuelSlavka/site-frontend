@@ -5,13 +5,16 @@ import { Store } from '@ngxs/store';
 import { Subscription, filter } from 'rxjs';
 import { CustomDatePipe } from '../../../../shared/pipes/custom-date.pipe';
 import { TranslateModule } from '@ngx-translate/core';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DecimalPipe } from '@angular/common';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideHouse } from '@ng-icons/lucide';
 
 @Component({
     selector: 'app-measurement',
     templateUrl: './measurement.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CustomDatePipe, TranslateModule, AsyncPipe]
+    imports: [CustomDatePipe, TranslateModule, AsyncPipe, DecimalPipe, NgIcon],
+    providers: [provideIcons({ lucideHouse })],
 })
 export class MeasurementComponent implements OnInit, OnDestroy {
   private store = inject(Store);

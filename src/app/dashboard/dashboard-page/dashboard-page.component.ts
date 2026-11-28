@@ -15,12 +15,15 @@ import { TranslateModule } from '@ngx-translate/core';
 import { AsyncPipe } from '@angular/common';
 
 import { HlmButton } from '@spartan-ng/helm/button';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideArrowUpRight, lucideGithub, lucideShieldCheck } from '@ng-icons/lucide';
 @Component({
     selector: 'app-dashboard-page',
     templateUrl: './dashboard-page.component.html',
     styleUrls: ['./dashboard-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NavComponent, MeasurementComponent, WeatherComponent, PictureComponent, ForecastComponent, BasePageComponent, TranslateModule, AsyncPipe, HlmButton]
+    imports: [NavComponent, MeasurementComponent, WeatherComponent, PictureComponent, ForecastComponent, BasePageComponent, TranslateModule, AsyncPipe, HlmButton, NgIcon],
+    providers: [provideIcons({ lucideArrowUpRight, lucideGithub, lucideShieldCheck })],
 })
 export class DashboardPageComponent implements OnInit {
   private keycloakService = inject(KeycloakService);
