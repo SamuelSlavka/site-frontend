@@ -1,30 +1,24 @@
 @if (!articles || articles.length === 0) {
-  <app-placeholder
-    [loading]="loading$"
-    [count]="4"
-    [height]="3.5"
-  ></app-placeholder>
+  <app-placeholder [loading]="loading$" [count]="4" [height]="3.5"></app-placeholder>
 }
 
 @if (articles.length === 0 && (loading$ | async) !== true) {
   <div class="text-center">
-    <span class="h6 m-0 p-0 mx-3">{{ 'label.article.notFound' | translate }}</span>
+    <span class="mx-4 text-base font-medium">{{ 'label.article.notFound' | translate }}</span>
   </div>
 }
 
-<ul class="w-100 p-0">
+<ul class="w-full p-1">
   @for (article of articles; track article) {
     <li
-      class="pointer mx-0 mt-1 p-2 row article-item rounded bg-dark d-flex align-items-center"
+      class="mt-1 flex cursor-pointer items-center rounded-lg bg-card p-2 shadow-sm ring-4 ring-transparent transition-shadow duration-500 hover:ring-primary"
       tabindex="0"
       (click)="viewArticle(article)"
       (keydown.enter)="viewArticle(article)"
-      >
-      <div class="col my-2">
-        {{ article.title }}
-      </div>
+    >
+      <div class="my-2 flex-1 px-2">{{ article.title }}</div>
       <ng-template [appHasAccess]="article.createdBy">
-        <div class="col-auto my-2 ms-auto">
+        <div class="my-2 ml-auto flex">
           <app-action-item [text]="'delete'" icon="trash-can" (action)="delete(article)" size="bg"></app-action-item>
           <app-action-item [text]="'edit'" icon="pen" (action)="edit(article)" size="bg"></app-action-item>
         </div>

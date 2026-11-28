@@ -19,7 +19,6 @@ import { ModalService } from '@app/shared/services/modal.service';
 @Component({
     selector: 'app-wiki-page',
     templateUrl: './wiki-page.component.html',
-    styleUrls: ['./wiki-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [NavComponent, ArticleListComponent, BasePageComponent, AsyncPipe]
 })

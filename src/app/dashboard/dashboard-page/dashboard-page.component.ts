@@ -14,11 +14,12 @@ import { BasePageComponent } from '../../shared/components/base-page/base-page.c
 import { TranslateModule } from '@ngx-translate/core';
 import { AsyncPipe } from '@angular/common';
 
+import { HlmButton } from '@spartan-ng/helm/button';
 @Component({
     selector: 'app-dashboard-page',
     templateUrl: './dashboard-page.component.html',
     styleUrls: ['./dashboard-page.component.scss'],
-    imports: [NavComponent, MeasurementComponent, WeatherComponent, PictureComponent, ForecastComponent, BasePageComponent, TranslateModule, AsyncPipe]
+    imports: [NavComponent, MeasurementComponent, WeatherComponent, PictureComponent, ForecastComponent, BasePageComponent, TranslateModule, AsyncPipe, HlmButton]
 })
 export class DashboardPageComponent implements OnInit {
   private keycloakService = inject(KeycloakService);

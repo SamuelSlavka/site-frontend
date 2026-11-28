@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
+import { HlmButton } from '@spartan-ng/helm/button';
 @Component({
     selector: 'app-access-denied',
     templateUrl: './access-denied.component.html',
-    styleUrls: ['./access-denied.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [TranslateModule]
+    imports: [TranslateModule, HlmButton]
 })
 export class AccessDeniedComponent {
   private router = inject(Router);

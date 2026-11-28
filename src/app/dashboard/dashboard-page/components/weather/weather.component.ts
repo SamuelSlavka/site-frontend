@@ -10,7 +10,6 @@ import { AsyncPipe } from '@angular/common';
 @Component({
     selector: 'app-weather',
     templateUrl: './weather.component.html',
-    styleUrls: ['./weather.component.css'],
     imports: [TranslateModule, AsyncPipe]
 })
 export class WeatherComponent implements OnInit {

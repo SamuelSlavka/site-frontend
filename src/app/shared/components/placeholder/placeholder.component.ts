@@ -5,7 +5,6 @@ import { NgStyle, AsyncPipe } from '@angular/common';
 @Component({
     selector: 'app-placeholder',
     templateUrl: './placeholder.component.html',
-    styleUrls: ['./placeholder.component.css'],
     imports: [NgStyle, AsyncPipe]
 })
 export class PlaceholderComponent {

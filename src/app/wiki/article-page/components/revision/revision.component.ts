@@ -6,7 +6,6 @@ import { MarkdownComponent } from 'ngx-markdown';
 @Component({
     selector: 'app-revision',
     templateUrl: './revision.component.html',
-    styleUrls: ['./revision.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [MarkdownComponent]
 })

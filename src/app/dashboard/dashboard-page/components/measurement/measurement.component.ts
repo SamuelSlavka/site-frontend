@@ -10,7 +10,6 @@ import { AsyncPipe } from '@angular/common';
 @Component({
     selector: 'app-measurement',
     templateUrl: './measurement.component.html',
-    styleUrls: ['./measurement.component.css'],
     imports: [CustomDatePipe, TranslateModule, AsyncPipe]
 })
 export class MeasurementComponent implements OnInit, OnDestroy {

@@ -6,7 +6,6 @@ import { HlmToaster } from '@spartan-ng/helm/sonner';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
     imports: [RouterOutlet, HlmToaster]
 })
 export class AppComponent {

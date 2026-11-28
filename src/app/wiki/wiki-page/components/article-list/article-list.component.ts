@@ -18,7 +18,6 @@ import { AsyncPipe } from '@angular/common';
 @Component({
     selector: 'app-article-list',
     templateUrl: './article-list.component.html',
-    styleUrls: ['./article-list.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [PlaceholderComponent, HasAccessDirective, ActionItemComponent, TranslateModule, AsyncPipe]
 })

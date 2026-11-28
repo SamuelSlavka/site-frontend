@@ -7,7 +7,6 @@ import { TranslateModule } from '@ngx-translate/core';
 @Component({
     selector: 'app-section-actions',
     templateUrl: './section-actions.component.html',
-    styleUrls: ['./section-actions.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [HasAccessDirective, ActionItemComponent, TranslateModule]
 })

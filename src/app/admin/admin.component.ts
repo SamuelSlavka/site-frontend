@@ -6,15 +6,18 @@ import { SimpleDevice } from '@app/core/store/models/device.model';
 import { NotificationService } from '@app/core/services/notification.service';
 import { Observable, take } from 'rxjs';
 import { NavComponent } from '../shared/components/nav/nav.component';
-import { NgClass, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { BasePageComponent } from '../shared/components/base-page/base-page.component';
 import { TranslateModule } from '@ngx-translate/core';
 
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCheckbox } from '@spartan-ng/helm/checkbox';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmLabel } from '@spartan-ng/helm/label';
 @Component({
     selector: 'app-admin',
     templateUrl: './admin.component.html',
-    styleUrls: ['./admin.component.css'],
-    imports: [NavComponent, FormsModule, ReactiveFormsModule, NgClass, BasePageComponent, AsyncPipe, TranslateModule]
+    imports: [NavComponent, FormsModule, ReactiveFormsModule, BasePageComponent, AsyncPipe, TranslateModule, HlmButton, HlmCheckbox, HlmInput, HlmLabel]
 })
 export class AdminComponent implements OnInit {
   private notify = inject(NotificationService);

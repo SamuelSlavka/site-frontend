@@ -12,7 +12,6 @@ import { AsyncPipe } from '@angular/common';
 @Component({
     selector: 'app-forecast',
     templateUrl: './forecast.component.html',
-    styleUrl: './forecast.component.scss',
     imports: [NgxEchartsDirective, TranslateModule, AsyncPipe]
 })
 export class ForecastComponent implements OnInit, OnDestroy {

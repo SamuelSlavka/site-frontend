@@ -14,7 +14,6 @@ import { AsyncPipe } from '@angular/common';
 @Component({
     selector: 'app-article-page',
     templateUrl: './article-page.component.html',
-    styleUrls: ['./article-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [NavComponent, PlaceholderComponent, SectionComponent, BasePageComponent, AsyncPipe]
 })

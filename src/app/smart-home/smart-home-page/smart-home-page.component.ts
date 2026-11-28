@@ -11,11 +11,11 @@ import { BasePageComponent } from '../../shared/components/base-page/base-page.c
 import { AsyncPipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 
+import { HlmButton } from '@spartan-ng/helm/button';
 @Component({
     selector: 'app-smart-home-page',
     templateUrl: './smart-home-page.component.html',
-    styleUrls: ['./smart-home-page.component.css'],
-    imports: [NavComponent, NgxEchartsDirective, BasePageComponent, AsyncPipe, TranslateModule]
+    imports: [NavComponent, NgxEchartsDirective, BasePageComponent, AsyncPipe, TranslateModule, HlmButton]
 })
 export class SmartHomePageComponent implements OnInit, OnDestroy {
   private readonly store = inject(Store);
