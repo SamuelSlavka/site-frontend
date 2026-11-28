@@ -5,12 +5,15 @@ import { ScheduledState } from '@app/core/store/state/scheduled.state';
 import { DefaultLabelFormatterCallbackParams, EChartsOption } from 'echarts';
 import { Subscription, filter } from 'rxjs';
 import { Store } from '@ngxs/store';
+import { NgxEchartsDirective } from 'ngx-echarts';
+import { TranslateModule } from '@ngx-translate/core';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-forecast',
     templateUrl: './forecast.component.html',
     styleUrl: './forecast.component.scss',
-    standalone: false
+    imports: [NgxEchartsDirective, TranslateModule, AsyncPipe]
 })
 export class ForecastComponent implements OnInit, OnDestroy {
   private store = inject(Store);

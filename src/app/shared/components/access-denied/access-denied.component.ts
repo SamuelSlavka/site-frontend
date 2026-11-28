@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-access-denied',
     templateUrl: './access-denied.component.html',
     styleUrls: ['./access-denied.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+    imports: [TranslateModule]
 })
 export class AccessDeniedComponent {
   private router = inject(Router);

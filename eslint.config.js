@@ -15,8 +15,6 @@ module.exports = defineConfig([
     ],
     processor: angular.processInlineTemplates,
     rules: {
-      // The app still uses NgModules; standalone conversion is tracked in ANGULAR_UPGRADE_PLAN.md.
-      "@angular-eslint/prefer-standalone": "off",
       "@angular-eslint/directive-selector": [
         "error",
         {

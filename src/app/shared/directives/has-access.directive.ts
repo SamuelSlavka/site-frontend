@@ -2,10 +2,7 @@ import { Directive, Input, TemplateRef, ViewContainerRef, inject } from '@angula
 import { SessionService } from '@app/wiki/services/session.service';
 import { BehaviorSubject, combineLatest } from 'rxjs';
 
-@Directive({
-    selector: '[appHasAccess]',
-    standalone: false
-})
+@Directive({ selector: '[appHasAccess]' })
 export class HasAccessDirective {
   private templateRef = inject<TemplateRef<Element>>(TemplateRef);
   private viewContainerRef = inject(ViewContainerRef);

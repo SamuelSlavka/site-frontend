@@ -5,7 +5,6 @@ import { Router } from '@angular/router';
     selector: 'app-privacy',
     templateUrl: './privacy.component.html',
     styleUrls: ['./privacy.component.scss'],
-    standalone: false
 })
 export class PrivacyComponent {
   private router = inject(Router);

@@ -4,7 +4,7 @@ import { Component, HostBinding, Input, OnInit } from '@angular/core';
     selector: 'app-picture',
     templateUrl: './picture.component.html',
     styleUrl: './picture.component.scss',
-    standalone: false
+    imports: []
 })
 export class PictureComponent implements OnInit {
   ngOnInit(): void {

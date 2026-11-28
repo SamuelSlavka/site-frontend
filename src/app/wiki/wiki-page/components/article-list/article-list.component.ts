@@ -9,13 +9,18 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { filter } from 'rxjs';
 
 import { ArticleFormComponent } from '../article-form/article-form.component';
+import { PlaceholderComponent } from '../../../../shared/components/placeholder/placeholder.component';
+import { HasAccessDirective } from '../../../../shared/directives/has-access.directive';
+import { ActionItemComponent } from '../../../../shared/components/action-item/action-item.component';
+import { TranslateModule } from '@ngx-translate/core';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-article-list',
     templateUrl: './article-list.component.html',
     styleUrls: ['./article-list.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+    imports: [PlaceholderComponent, HasAccessDirective, ActionItemComponent, TranslateModule, AsyncPipe]
 })
 export class ArticleListComponent {
   private router = inject(Router);

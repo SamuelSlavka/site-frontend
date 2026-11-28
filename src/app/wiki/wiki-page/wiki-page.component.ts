@@ -11,13 +11,17 @@ import { ArticleFormComponent } from './components/article-form/article-form.com
 import { KeycloakProfile } from 'keycloak-js';
 import { SessionService } from '../services/session.service';
 import { LoginPromptComponent } from '@app/shared/components/login-prompt/login-prompt.component';
+import { NavComponent } from '../../shared/components/nav/nav.component';
+import { ArticleListComponent } from './components/article-list/article-list.component';
+import { BasePageComponent } from '../../shared/components/base-page/base-page.component';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-wiki-page',
     templateUrl: './wiki-page.component.html',
     styleUrls: ['./wiki-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+    imports: [NavComponent, ArticleListComponent, BasePageComponent, AsyncPipe]
 })
 export class WikiPageComponent implements OnInit {
   private sessionService = inject(SessionService);

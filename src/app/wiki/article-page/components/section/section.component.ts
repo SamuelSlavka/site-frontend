@@ -11,13 +11,20 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { BehaviorSubject, filter, map, Observable } from 'rxjs';
 
 import { SectionFormComponent } from '../section-form/section-form.component';
+import { NgClass, AsyncPipe } from '@angular/common';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { CollapseDirective } from 'ngx-bootstrap/collapse';
+import { RevisionComponent } from '../revision/revision.component';
+import { SectionActionsComponent } from '../section-actions/section-actions.component';
+import { HasAccessDirective } from '../../../../shared/directives/has-access.directive';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-section',
     templateUrl: './section.component.html',
     styleUrls: ['./section.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+    imports: [NgClass, FaIconComponent, CollapseDirective, RevisionComponent, SectionActionsComponent, HasAccessDirective, TranslateModule, AsyncPipe]
 })
 export class SectionComponent implements OnInit {
   private sessionService = inject(SessionService);

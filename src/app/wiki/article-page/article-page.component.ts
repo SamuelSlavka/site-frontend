@@ -5,13 +5,18 @@ import { Observable } from 'rxjs';
 
 import { SectionActions } from '../store/actions/section.actions';
 import { SectionState } from '../store/state/section.state';
+import { NavComponent } from '../../shared/components/nav/nav.component';
+import { PlaceholderComponent } from '../../shared/components/placeholder/placeholder.component';
+import { SectionComponent } from './components/section/section.component';
+import { BasePageComponent } from '../../shared/components/base-page/base-page.component';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-article-page',
     templateUrl: './article-page.component.html',
     styleUrls: ['./article-page.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+    imports: [NavComponent, PlaceholderComponent, SectionComponent, BasePageComponent, AsyncPipe]
 })
 export class ArticlePageComponent implements OnInit {
   private route = inject(ActivatedRoute);

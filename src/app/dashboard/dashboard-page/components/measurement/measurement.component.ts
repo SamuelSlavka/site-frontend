@@ -3,12 +3,15 @@ import { MeasurementActions } from '@app/core/store/actions/measurement.actions'
 import { MeasurementState } from '@app/core/store/state/measurements.state';
 import { Store } from '@ngxs/store';
 import { Subscription, filter } from 'rxjs';
+import { CustomDatePipe } from '../../../../shared/pipes/custom-date.pipe';
+import { TranslateModule } from '@ngx-translate/core';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-measurement',
     templateUrl: './measurement.component.html',
     styleUrls: ['./measurement.component.css'],
-    standalone: false
+    imports: [CustomDatePipe, TranslateModule, AsyncPipe]
 })
 export class MeasurementComponent implements OnInit, OnDestroy {
   private store = inject(Store);
