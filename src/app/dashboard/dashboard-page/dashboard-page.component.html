@@ -7,13 +7,13 @@
     <div class="flex min-h-full flex-col">
       <div class="grid grid-flow-row-dense gap-3 p-1 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         <!-- weather -->
-        <section class="tile p-5">
+        <section class="tile tile-accent accent-info stagger-item p-5" [style.--i]="0">
           <app-weather></app-weather>
         </section>
 
         <!-- smart home sensor (admin only) -->
         @if (context.isAdmin) {
-          <section class="tile flex flex-col p-5">
+          <section class="tile tile-accent accent-success stagger-item flex flex-col p-5" [style.--i]="1">
             <app-measurement></app-measurement>
             <button hlmBtn variant="ghost" size="sm" type="button" class="mt-3 -ml-2 self-start" (click)="goTo('smart')">
               {{ 'button.smartHome' | translate }}
@@ -24,19 +24,20 @@
 
         <!-- picture 1 -->
         <div
-          class="tile group overflow-hidden"
+          class="tile stagger-item group overflow-hidden"
+          [style.--i]="context.isAdmin ? 2 : 1"
           [class]="context.isAdmin ? 'sm:col-span-2 lg:col-span-1' : 'lg:col-span-2'"
         >
           <app-picture class="motion-safe:group-hover:scale-[1.03]" [imgnum]="1"></app-picture>
         </div>
 
         <!-- forecast -->
-        <section class="tile p-5 sm:col-span-2">
+        <section class="tile tile-accent accent-warning stagger-item p-5 sm:col-span-2" [style.--i]="context.isAdmin ? 3 : 2">
           <app-forecast></app-forecast>
         </section>
 
         <!-- picture 2 -->
-        <div class="tile group hidden overflow-hidden lg:block">
+        <div class="tile stagger-item group hidden overflow-hidden lg:block" [style.--i]="context.isAdmin ? 4 : 3">
           <app-picture class="motion-safe:group-hover:scale-[1.03]" [imgnum]="2"></app-picture>
         </div>
       </div>

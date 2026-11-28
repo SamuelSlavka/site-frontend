@@ -2,10 +2,10 @@
   <div class="flex flex-col">
     <div class="flex items-center justify-between">
       <span class="eyebrow">{{ 'label.measurement.title' | translate }}</span>
-      <ng-icon name="lucideHouse" size="1.5rem" color="var(--primary)" />
+      <ng-icon name="lucideHouse" size="1.5rem" color="var(--tile-accent, var(--primary))" />
     </div>
     <div class="mt-4 text-5xl font-semibold tracking-tight tabular-nums">
-      {{ latest.temperature | number: '1.0-1' }}<span class="text-2xl text-muted-foreground">°C</span>
+      <span [appCountUp]="latest.temperature"></span><span class="text-2xl text-muted-foreground">°C</span>
     </div>
     <div class="mt-1 text-sm text-muted-foreground">
       {{ 'label.measurement.measuredAt' | translate }} {{ latest.measuredAt | customDate }}

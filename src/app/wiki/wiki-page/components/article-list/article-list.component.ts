@@ -17,6 +17,9 @@ import { AsyncPipe } from '@angular/common';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideBookOpen, lucideChevronRight } from '@ng-icons/lucide';
 
+/** Theme chart colors (tailwind.css) cycled per article so each one keeps a stable color. */
+const DOT_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
+
 @Component({
     selector: 'app-article-list',
     templateUrl: './article-list.component.html',
@@ -31,6 +34,14 @@ export class ArticleListComponent {
 
   @Input() articles!: ArticleListItem[];
   loading$ = this.store.select(ArticleState.loading);
+
+  dotColor(article: ArticleListItem): string {
+    let hash = 0;
+    for (const char of article.id ?? article.title) {
+      hash = (hash * 31 + char.charCodeAt(0)) | 0;
+    }
+    return DOT_COLORS[Math.abs(hash) % DOT_COLORS.length];
+  }
 
   viewArticle(article: ArticleListItem) {
     this.router.navigate([

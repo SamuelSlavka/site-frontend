@@ -3,7 +3,7 @@
     hlmCollapsible
     [(expanded)]="expanded"
     class="relative"
-    [class]="context.selected && context.selected.depth > 0 ? 'section-item my-4 border-l-2 pl-4 sm:pl-5' : 'tile p-5 sm:p-8'"
+    [class]="context.selected && context.selected.depth > 0 ? 'section-item my-4 border-l-2 pl-4 sm:pl-5' : 'tile no-spotlight p-5 sm:p-8'"
   >
     @if (context.selected?.title) {
       <button

@@ -91,12 +91,84 @@
   }
 }
 
+/* Ambient page glow, retinted by the weather component via <html data-mood="...">. Registered so it can transition. */
+@property --mood {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(161 166 245 / 7%);
+}
+
+/* Cursor position inside a tile, written by AppComponent's pointer listener. */
+@property --x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: -999px;
+}
+
+@property --y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: -999px;
+}
+
 /* Surface for cards and tiles. */
 @utility tile {
+  position: relative;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border);
   background-color: var(--card);
   color: var(--card-foreground);
+}
+
+/* Per-tile accent: tinted top edge, colored eyebrow, spotlight color. Pick the color with accent-* below. */
+@utility tile-accent {
+  --tile-accent: var(--primary);
+
+  box-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--tile-accent) 55%, transparent);
+
+  & .eyebrow {
+    color: color-mix(in oklab, var(--tile-accent) 80%, var(--muted-foreground));
+  }
+}
+
+@utility accent-primary {
+  --tile-accent: var(--primary);
+}
+
+@utility accent-info {
+  --tile-accent: var(--info);
+}
+
+@utility accent-success {
+  --tile-accent: var(--success);
+}
+
+@utility accent-warning {
+  --tile-accent: var(--warning);
+}
+
+/* Skeleton loader with a sweeping highlight. */
+@utility shimmer {
+  background-color: var(--card);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 5%) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
 }
 
 /* Small uppercase label above a stat or a tile. */
@@ -122,8 +194,41 @@
     @apply bg-background text-foreground font-sans antialiased;
 
     font-feature-settings: "cv11", "ss01";
-    background-image: radial-gradient(60rem 30rem at 50% -10rem, rgb(161 166 245 / 7%), transparent 70%);
+    background-image: radial-gradient(70rem 34rem at 50% -8rem, var(--mood), transparent 70%);
     background-attachment: fixed;
+  }
+
+  html {
+    /* stylelint-disable-next-line custom-property-no-missing-var-function -- registered property */
+    transition: --mood 2s ease;
+  }
+
+  :root[data-mood="clear"] {
+    --mood: rgb(245 185 74 / 18%);
+  }
+
+  :root[data-mood="clouds"] {
+    --mood: rgb(170 175 200 / 12%);
+  }
+
+  :root[data-mood="rain"] {
+    --mood: rgb(108 196 217 / 18%);
+  }
+
+  :root[data-mood="storm"] {
+    --mood: rgb(150 110 245 / 20%);
+  }
+
+  :root[data-mood="snow"] {
+    --mood: rgb(220 232 255 / 14%);
+  }
+
+  :root[data-mood="fog"] {
+    --mood: rgb(160 160 170 / 10%);
+  }
+
+  :root[data-mood="night"] {
+    --mood: rgb(80 92 230 / 18%);
   }
 
   ::selection {
@@ -182,4 +287,136 @@
 .prose pre[class*="language-"] {
   background: #121216;
   text-shadow: none;
+}
+
+/* Dashboard tiles build in a cascade; set --i on each item for its slot. */
+@media (prefers-reduced-motion: no-preference) {
+  .stagger-item {
+    animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 0.07s);
+  }
+}
+
+/* Cursor spotlight: a soft fill plus a brighter rim that follow the pointer (see AppComponent). */
+@media (hover: hover) and (pointer: fine) {
+  .tile::before,
+  .tile::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .tile::before {
+    background: radial-gradient(
+      22rem circle at var(--x) var(--y),
+      color-mix(in oklab, var(--tile-accent, var(--primary)) 13%, transparent),
+      transparent 50%
+    );
+  }
+
+  .tile::after {
+    padding: 1px;
+    background: radial-gradient(
+      14rem circle at var(--x) var(--y),
+      color-mix(in oklab, var(--tile-accent, var(--primary)) 95%, transparent),
+      transparent 60%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .tile:hover::before,
+  .tile:hover::after {
+    opacity: 1;
+  }
+
+  /* Opt out, e.g. for reading surfaces in the wiki. */
+  .tile.no-spotlight::before,
+  .tile.no-spotlight::after {
+    content: none;
+  }
+}
+
+/* Animated weather glyphs. */
+.wx {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wx-clear {
+    animation: wx-spin 24s linear infinite;
+  }
+
+  .wx-clouds,
+  .wx-fog {
+    animation: wx-drift 5s ease-in-out infinite alternate;
+  }
+
+  .wx-rain {
+    animation: wx-bob 1.6s ease-in-out infinite;
+  }
+
+  .wx-storm {
+    animation: wx-flash 4s steps(1, end) infinite;
+  }
+
+  .wx-snow {
+    animation: wx-sway 3s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes wx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wx-drift {
+  from {
+    transform: translateX(-3px);
+  }
+
+  to {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes wx-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes wx-flash {
+  0%,
+  88%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+
+  90%,
+  94% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes wx-sway {
+  from {
+    transform: rotate(-8deg);
+  }
+
+  to {
+    transform: rotate(8deg);
+  }
 }

@@ -3,22 +3,29 @@
 }
 
 @if (articles.length === 0 && (loading$ | async) !== true) {
-  <div class="tile flex flex-col items-center gap-2 px-6 py-12 text-center">
+  <div class="tile no-spotlight flex flex-col items-center gap-2 px-6 py-12 text-center">
     <ng-icon name="lucideBookOpen" size="1.75rem" color="var(--muted-foreground)" />
     <span class="text-sm text-muted-foreground">{{ 'label.article.notFound' | translate }}</span>
   </div>
 }
 
 @if (articles.length) {
-  <ul class="tile w-full divide-y divide-border overflow-hidden">
+  <ul class="tile no-spotlight w-full divide-y divide-border overflow-hidden">
     @for (article of articles; track article) {
       <li
-        class="group flex cursor-pointer items-center gap-3 px-4 py-3.5 transition-colors hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:outline-offset-[-2px]"
+        class="group relative flex cursor-pointer items-center gap-3 px-4 py-3.5 transition-colors before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:origin-center before:scale-y-0 before:rounded-full before:bg-(--dot) before:transition-transform before:duration-300 hover:bg-accent/60 hover:before:scale-y-100 focus-visible:bg-accent/60 focus-visible:outline-offset-[-2px] focus-visible:before:scale-y-100"
         tabindex="0"
+        [style.--dot]="dotColor(article)"
         (click)="viewArticle(article)"
         (keydown.enter)="viewArticle(article)"
       >
-        <span class="min-w-0 flex-1 truncate font-medium">{{ article.title }}</span>
+        <span
+          class="size-2 shrink-0 rounded-full bg-(--dot) transition-transform duration-300 group-hover:scale-150"
+          aria-hidden="true"
+        ></span>
+        <span class="min-w-0 flex-1 truncate font-medium transition-transform duration-300 motion-safe:group-hover:translate-x-0.5">{{
+          article.title
+        }}</span>
         <ng-template [appHasAccess]="article.createdBy">
           <div
             class="flex items-center gap-1 transition-opacity pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100"

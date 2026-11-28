@@ -6,6 +6,7 @@ import { Subscription, filter } from 'rxjs';
 import { CustomDatePipe } from '../../../../shared/pipes/custom-date.pipe';
 import { TranslateModule } from '@ngx-translate/core';
 import { AsyncPipe, DecimalPipe } from '@angular/common';
+import { CountUpDirective } from '@app/shared/directives/count-up.directive';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideHouse } from '@ng-icons/lucide';
 
@@ -13,7 +14,7 @@ import { lucideHouse } from '@ng-icons/lucide';
     selector: 'app-measurement',
     templateUrl: './measurement.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CustomDatePipe, TranslateModule, AsyncPipe, DecimalPipe, NgIcon],
+    imports: [CustomDatePipe, TranslateModule, AsyncPipe, DecimalPipe, NgIcon, CountUpDirective],
     providers: [provideIcons({ lucideHouse })],
 })
 export class MeasurementComponent implements OnInit, OnDestroy {

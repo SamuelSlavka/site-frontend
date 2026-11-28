@@ -1,7 +1,7 @@
 @if (loading | async) {
   <div class="mb-4 flex flex-col gap-2" aria-busy="true">
     @for (_ of [].constructor(count); track $index) {
-      <span class="block w-full animate-pulse rounded-xl border bg-card" [ngStyle]="{ height: height + 'rem' }"></span>
+      <span class="shimmer block w-full rounded-xl border motion-reduce:animate-none" [ngStyle]="{ height: height + 'rem' }"></span>
     }
   </div>
 }
