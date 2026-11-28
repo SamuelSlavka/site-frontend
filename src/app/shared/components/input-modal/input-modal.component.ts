@@ -1,36 +1,36 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { BsModalRef } from 'ngx-bootstrap/modal';
-import { Subject } from 'rxjs';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmDialogImports } from '@spartan-ng/helm/dialog';
+import { HlmInput } from '@spartan-ng/helm/input';
+
+import { injectModal } from '../../services/modal.service';
+
+export interface InputModalContext {
+  label: string;
+}
 
 @Component({
-    selector: 'app-input-modal',
-    templateUrl: './input-modal.component.html',
-    styleUrls: ['./input-modal.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormsModule, ReactiveFormsModule, TranslateModule]
+  selector: 'app-input-modal',
+  templateUrl: './input-modal.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ReactiveFormsModule, TranslateModule, HlmButton, HlmDialogImports, HlmInput],
 })
-export class InputModalComponent implements OnInit {
-  private bsModalRef = inject(BsModalRef);
+export class InputModalComponent {
+  private modal = injectModal<InputModalContext, string>();
   private fb = inject(FormBuilder);
 
-  public onClose = new Subject<string>();
-  form!: FormGroup;
-  @Input() label = '';
-
-  ngOnInit() {
-    this.form = this.fb.group({
-      input: [null, Validators.required],
-    });
-  }
+  label = this.modal.context.label ?? '';
+  form = this.fb.group({
+    input: ['', Validators.required],
+  });
 
   save() {
-    this.onClose.next(this.form.value.input);
-    this.bsModalRef.hide();
+    this.modal.close(this.form.value.input ?? '');
   }
 
   cancel() {
-    this.bsModalRef.hide();
+    this.modal.close();
   }
 }

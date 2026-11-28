@@ -1,27 +1,29 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { BsModalRef } from 'ngx-bootstrap/modal';
-import { Subject } from 'rxjs';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmDialogImports } from '@spartan-ng/helm/dialog';
+
+import { injectModal } from '../../services/modal.service';
+
+export interface ConfirmationModalContext {
+  label: string;
+}
 
 @Component({
-    selector: 'app-confirmation-modal',
-    templateUrl: './confirmation-modal.component.html',
-    styleUrls: ['./confirmation-modal.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormsModule, TranslateModule]
+  selector: 'app-confirmation-modal',
+  templateUrl: './confirmation-modal.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TranslateModule, HlmButton, HlmDialogImports],
 })
 export class ConfirmationModalComponent {
-  private bsModalRef = inject(BsModalRef);
+  private modal = injectModal<ConfirmationModalContext, boolean>();
 
-  public onClose = new Subject<boolean>();
-  label = 'Are you sure?';
+  label = this.modal.context.label ?? 'Are you sure?';
 
   confirm() {
-    this.onClose.next(true);
-    this.bsModalRef.hide();
+    this.modal.close(true);
   }
   cancel() {
-    this.bsModalRef.hide();
+    this.modal.close(false);
   }
 }

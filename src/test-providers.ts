@@ -6,7 +6,7 @@ import { provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxsModule } from '@ngxs/store';
 import { KeycloakService } from 'keycloak-angular';
-import { BsModalRef, ModalOptions } from 'ngx-bootstrap/modal';
+import { BrnDialogRef } from '@spartan-ng/brain/dialog';
 import { ToastrModule } from 'ngx-toastr';
 
 /**
@@ -35,8 +35,8 @@ const testProviders = [
     ToastrModule.forRoot(),
   ),
   KeycloakService,
-  BsModalRef,
-  { provide: ModalOptions, useValue: { initialState: {} } },
+  // Components opened with ModalService inject the dialog ref; specs render them standalone.
+  { provide: BrnDialogRef, useValue: { close: noop } },
 ];
 
 export default testProviders;

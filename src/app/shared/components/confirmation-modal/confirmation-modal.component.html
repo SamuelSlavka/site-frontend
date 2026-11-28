@@ -1,13 +1,7 @@
-<div>
-  <div class="modal-header">
-    <label for="input font-weight-bold">{{ label }}</label>
-  </div>
-  <form class="modal-body">
-    <div class="d-flex m-0">
-      <button class="btn btn-primary col-auto ms-auto me-2" (click)="cancel()">
-        {{ 'button.cancel' | translate }}
-      </button>
-      <button class="btn btn-primary col-auto" (click)="confirm()">{{ 'button.confirm' | translate }}</button>
-    </div>
-  </form>
-</div>
+<hlm-dialog-header>
+  <h3 hlmDialogTitle class="text-base">{{ label }}</h3>
+</hlm-dialog-header>
+<hlm-dialog-footer class="mt-6">
+  <button hlmBtn variant="secondary" type="button" (click)="cancel()">{{ 'button.cancel' | translate }}</button>
+  <button hlmBtn type="button" (click)="confirm()">{{ 'button.confirm' | translate }}</button>
+</hlm-dialog-footer>

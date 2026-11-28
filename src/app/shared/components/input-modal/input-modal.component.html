@@ -1,11 +1,10 @@
-<div>
-  <div class="modal-header">
-    <label for="input font-weight-bold">{{ label }}</label>
-  </div>
-  <form class="modal-body" [formGroup]="form">
-    <div class="d-flex flex-row-reverse mt-3">
-      <button [disabled]="!form.valid" class="btn btn-primary" (click)="save()">{{ 'button.save' | translate }}</button>
-      <button class="btn btn-primary mx-3" (click)="cancel()">{{ 'button.cancel' | translate }}</button>
-    </div>
-  </form>
-</div>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <hlm-dialog-header>
+    <label hlmDialogTitle for="input-modal-input" class="text-base">{{ label }}</label>
+  </hlm-dialog-header>
+  <input hlmInput id="input-modal-input" class="mt-4 w-full" formControlName="input" />
+  <hlm-dialog-footer class="mt-6">
+    <button hlmBtn variant="secondary" type="button" (click)="cancel()">{{ 'button.cancel' | translate }}</button>
+    <button hlmBtn type="submit" [disabled]="!form.valid">{{ 'button.save' | translate }}</button>
+  </hlm-dialog-footer>
+</form>

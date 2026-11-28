@@ -1,41 +1,33 @@
 @if ((isLoggedIn$ | async) !== true) {
-  <button class="btn btn-primary" aria-labelledby="login" (click)="login()">
+  <button hlmBtn type="button" (click)="login()">
     {{ 'button.login' | translate }}
   </button>
 } @else {
-  <div dropdown class="d-inline-block btn-group dropdown-wrapper" container="body">
-    <button
-      type="button"
-      class="btn btn-outline-primary dropdown-toggle"
-      id="button-basic"
-      aria-labelledby="actions"
-      aria-controls="profile-dorpdown"
-      dropdownToggle
-      >
-      {{ (profile$ | async)?.email }}
-    </button>
-    <ul id="dropdown-animated" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="profile-dorpdown">
-      <li role="menuitem">
-        <button class="dropdown-item" href="#" (click)="toggleShowActions()" aria-labelledby="togge-edit">
-          @if (showActions$ | async) {
-            <span>{{ 'action.login.hide' | translate }}</span>
-          } @else {
-            @if ((showActions$ | async) !== true) {
-              <span>{{ 'action.login.show' | translate }}</span>
-            }
-          }
+  <button
+    hlmBtn
+    variant="outline"
+    type="button"
+    class="max-w-full"
+    [hlmDropdownMenuTrigger]="profileMenu"
+    align="start"
+  >
+    <span class="truncate">{{ (profile$ | async)?.email }}</span>
+    <ng-icon name="lucideChevronDown" />
+  </button>
+  <ng-template #profileMenu>
+    <hlm-dropdown-menu class="min-w-48">
+      <button hlmDropdownMenuItem type="button" (click)="toggleShowActions()">
+        {{ ((showActions$ | async) ? 'action.login.hide' : 'action.login.show') | translate }}
+      </button>
+      @if (isAdmin$ | async) {
+        <button hlmDropdownMenuItem type="button" (click)="goToAdmin()">
+          {{ 'action.login.admin' | translate }}
         </button>
-        @if (isAdmin$ | async) {
-          <button class="dropdown-item" (click)="goToAdmin()" aria-labelledby="admin-page">
-            <span>{{ 'action.login.admin' | translate }}</span>
-          </button>
-        }
-      </li>
-      <li role="menuitem">
-        <button class="dropdown-item" href="#" (click)="logout()" aria-labelledby="logout">
-          {{ 'button.logout' | translate }}
-        </button>
-      </li>
-    </ul>
-  </div>
+      }
+      <hlm-dropdown-menu-separator />
+      <button hlmDropdownMenuItem type="button" (click)="logout()">
+        {{ 'button.logout' | translate }}
+      </button>
+    </hlm-dropdown-menu>
+  </ng-template>
 }

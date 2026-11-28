@@ -1,11 +1,7 @@
-<div class="modal-header pb-0 border-0">
-  <span class="input fw-bold h5 mb-0">{{ 'label.login.needToLog' | translate }}</span>
-</div>
-<div class="row m-3">
-  <div class="col-auto ms-auto">
-    <button class="btn btn-secondary" (click)="cancel()">{{ 'button.cancel' | translate }}</button>
-  </div>
-  <div class="col-auto">
-    <button class="btn btn-primary" (click)="login()">{{ 'button.login' | translate }}</button>
-  </div>
-</div>
+<hlm-dialog-header>
+  <h3 hlmDialogTitle class="text-lg font-bold">{{ 'label.login.needToLog' | translate }}</h3>
+</hlm-dialog-header>
+<hlm-dialog-footer class="mt-6">
+  <button hlmBtn variant="secondary" type="button" (click)="cancel()">{{ 'button.cancel' | translate }}</button>
+  <button hlmBtn type="button" (click)="login()">{{ 'button.login' | translate }}</button>
+</hlm-dialog-footer>

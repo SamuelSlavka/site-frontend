@@ -1,19 +1,11 @@
-@use 'variables' as *;
-
 .section-item {
+  transition: border-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+
   &:hover {
-    border-color: $primary !important;
-    -webkit-transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border-color: var(--primary);
   }
 }
 
-.section-title {
-  &:hover {
-    color: $primary;
-  }
-}
-
-.toggle-icon {
-  opacity: 0.5;
+.section-title:hover {
+  color: var(--primary);
 }
